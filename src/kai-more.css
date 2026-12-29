@@ -1,0 +1,54 @@
+html:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;width:min(610px,94vw);margin:auto;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0;color:#1d1d1f;background:#fff;border:none;border-radius:30px;box-shadow:0 35px 95px #0006}
+dialog::backdrop{background:#02030a80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+dialog[open]{animation:up .36s both}
+.close{width:37px;height:37px;display:grid;place-items:center;position:sticky;top:17px;margin:17px 17px -54px auto;border-radius:50%;background:#e9e9ed;color:#39393e;z-index:5}
+.close:hover{background:#d9dade}
+.detail-content{padding:52px 42px 45px}
+.detail-content h2{font-size:36px;margin:0 12px 15px 0}
+.demo p{font-size:17px;line-height:1.7;color:#62626b}
+.demo label,.legend,.demo .status{font-size:14px}
+.preview{margin:25px 0 20px;border-radius:22px;padding:32px 16px;text-align:center}
+.daydemo{background:radial-gradient(ellipse at 60% 125%,#7259c4,#151940 68%,#0b0f25);color:#f5f5f7}
+.counter strong{font:500 86px/1.1 Arial;letter-spacing:-5px;margin-right:4px}
+#task{display:block;margin:12px 0 4px}
+.demo input{accent-color:#0071e3;width:100%;margin:15px 0 5px;padding:0}
+.legend{display:flex;justify-content:space-between;color:#606069}
+.classdemo{position:relative;height:218px;overflow:hidden;background:#f5f5f7;font-size:14px;line-height:1.5;text-align:left}
+.rows{position:absolute;inset:20px 12px;display:grid;grid-template-rows:80px 80px auto;color:#666670;font-variant-numeric:tabular-nums}
+.rows span:after{content:'';display:block;margin:-10px 0 0 52px;border-top:1px solid #dedee6}
+.lesson{position:absolute;top:32px;height:76px;width:calc(50% - 46px);left:68px;background:#dceaff;color:#20427b;padding:12px 9px;border-radius:13px;font-weight:600;transition:transform .5s,width .5s,background .5s,color .5s}
+.lesson small{display:block;margin-top:5px;font-weight:400;font-size:12px}
+.elective{background:#ffdee2;color:#a11c36;left:calc(50% + 30px)}
+.fixed .lesson{width:calc(100% - 83px)}
+.fixed .elective{transform:translate(calc(-50% - 3.5px),80px);background:#cdf5df;color:#12583d}
+.switch{display:flex;background:#ededf1;border-radius:16px;padding:4px}
+.switch button{width:50%;background:transparent;border-radius:12px;padding:9px 2px;font-size:15px}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #0002;color:#005dbd}
+.demo .status{margin-top:14px;text-align:center}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:8px}
+.zones div{background:linear-gradient(#162047,#030717);color:white;padding:25px 0;border-radius:18px}
+.zones .sun{background:linear-gradient(#b9dcff,#f5f9ff);color:#102354}
+.zones b{display:block;font:500 clamp(23px,6vw,38px)/1.6 Arial;letter-spacing:-1px}
+.zones small{font-size:13px}
+@media(max-width:960px){
+.gallery{gap:16px}.project{border-radius:26px}.countdown .copy{padding-left:12%}.countdown .device{width:72%;left:11%;top:19%}
+.bio{grid-template-columns:42% 52%;gap:6%}.story .lead{font-size:3.65vw}.stage{height:clamp(660px,87svh,870px)}
+}
+@media(max-width:730px){
+.bound{width:90%}nav{gap:18px;height:57px;font-size:14px}nav .brand{font-size:21px}nav .button{font-size:13px;padding:7px 14px}
+.stage{height:clamp(618px,calc(100svh - 58px),830px)}
+.words{padding-top:clamp(75px,12svh,115px)}.words h1{font-size:10.65vw;margin:20px auto}.intro{font-size:17px;max-width:13.7em;margin-bottom:26px}
+.planet,.ring{width:220%;left:-60%;height:76%}.actions .button{font-size:15px;padding:12px 21px}.sign{font-size:11px;letter-spacing:3px}
+.gallery{display:block}.project,.countdown{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;margin:0 auto 18px}
+.project:last-child{margin-bottom:0}
+.project .copy{padding:36px 11px 0}
+.copy h3{font-size:clamp(32px,7.6vw,43px);margin:7px 0 8px}.copy p{font-size:16px}.copy>span{font-size:14px}.copy .button{margin-top:20px;font-size:14px;padding:10px 19px}
+.countdown .visual{height:auto;aspect-ratio:1.11;max-width:500px}.countdown .device{width:60%;left:16%;top:13%}
+.schedule .visual,.earth .visual{margin:16px 0 6%;max-width:510px}
+.bio{display:flex;flex-direction:column;padding:58px 0 70px;gap:32px}.monogram{width:78%;max-width:350px}.story{width:92%;max-width:430px}.story .lead{font-size:clamp(28px,7.8vw,40px);margin:12px 0 20px}.story h2{font-size:18px}.story p{font-size:16px}
+#contact p{font-size:16px}footer .bound{gap:17px;font-size:13px;height:74px}
+.detail-content{padding:57px 20px 32px}.detail-content h2{font-size:30px}.demo p{font-size:16px}.lesson{font-size:13px;padding:10px 5px}.lesson small{font-size:11px}.switch button{font-size:14px}
+}
+@media(max-width:355px){.bound{width:92%}nav{gap:14px}.copy p{font-size:15px}.story .lead{font-size:26px}.detail-content{padding-inline:12px}.lesson small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

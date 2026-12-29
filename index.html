@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>凯 · 交互动效设计师</title>
+<meta name="description" content="凯的交互动效作品集。探索开学倒计时、课表实验室和纸飞机环球记，看看交互与动画怎样让学习更直观。">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15'/%3E%3Cpath d='M18 12V52M46 12L24 33L46 52' fill='none' stroke='%23cee5ff' stroke-width='9'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}body,h1,h2,h3,p{margin:0}body{background:#000;color:#f5f5f7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}svg{display:block}button,input{font:inherit;cursor:pointer}button{border:0;color:inherit;padding:0}a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3196ff;outline-offset:5px}
+.bound{max-width:1160px;width:88%;margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:#07070ad9;backdrop-filter:saturate(165%) blur(22px);-webkit-backdrop-filter:saturate(165%) blur(22px);border-bottom:1px solid #ffffff1c}
+nav,footer .bound{height:63px;display:flex;gap:34px;align-items:center;font-size:14px}
+nav .brand{font-size:23px;line-height:1;font-weight:650;margin-right:auto}
+nav a,footer a{transition:color .2s}
+nav a:hover,footer a:hover{color:#83bdff}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:13px 25px;border-radius:40px;background:#0071e3;color:white;font-size:17px;line-height:1.3;transition:background .25s,transform .25s,color .25s}
+.button:hover{background:#0077ef;transform:scale(1.025);color:white}
+.button:active{transform:scale(.98)}
+nav .button{font-size:14px;padding:8px 17px}
+.stage{position:relative;text-align:center;overflow:hidden;height:clamp(676px,calc(100svh - 64px),1050px);isolation:isolate;background:#000}
+.words{padding-top:clamp(66px,11.2svh,142px);animation:up 1s ease both;position:relative;z-index:2}
+.hi{font-weight:600;font-size:clamp(20px,1.86vw,29px)}
+.words h1,#contact h2{font-size:clamp(50px,7vw,110px);line-height:1.22;letter-spacing:-.05em;margin:18px 0;background:linear-gradient(112deg,#85a9fd 8%,#d9edff 32%,white 47%,#bed6ff 63%,#a28afb 90%);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:700;padding-left:.52em}
+.intro,#contact p{font-size:clamp(17px,1.5vw,22px);color:#b7b8c6;line-height:1.62;margin:0 auto 32px;text-wrap:balance;width:90%}
+.actions{display:flex;align-items:center;gap:15px;justify-content:center}
+.ghost{background:transparent;color:#72b7ff;box-shadow:inset 0 0 0 1px #388ce9}
+.sphere{position:absolute;inset:0;background:radial-gradient(ellipse 65% 44% at 50% 84%,#6b98ff,#122d62 34%,#060d22 62%,#000 100%);pointer-events:none;animation:rise 1.5s cubic-bezier(.2,.8,.3,1) both}
+.planet,.ring{width:144%;height:96%;position:absolute;border-radius:100%;top:72%;left:-22%;background:linear-gradient(#243f83,#0a1129 4%,#02030a 12%,#000 24%);box-shadow:0 -2px 3px #fff,0 -6px 12px #bcdcff,0 -14px 30px #5494ff,0 -30px 100px #1264f0,inset 0 4px 9px #b3e3ff}
+.ring{background:none;box-shadow:0 -1px 2px #d4eaff8a,0 -5px 20px #948aff42;transform:rotate(-6deg);animation:pulse 7s infinite alternate}
+.ring.alt{transform:rotate(7deg);animation-delay:-3s}.light{position:absolute;left:25%;top:70%;width:50%;height:4%;border-radius:50%;background:white;filter:blur(18px);animation:pulse 4s infinite alternate}
+.sign{position:absolute;bottom:7%;left:0;right:0;font-size:12px;letter-spacing:4.5px;color:#a9b6d2;display:flex;align-items:center;justify-content:center;gap:12px}.sign i{width:3px;height:3px;background:currentColor;border-radius:50%}
+@keyframes pulse{from{opacity:.35;translate:-3% 6px}to{opacity:.95;translate:3% -6px}}@keyframes rise{from{translate:0 100px;opacity:0}}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+h2{font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:1.17;font-weight:650}
+#works{padding:clamp(64px,7.1vw,110px) 0 clamp(72px,8.5vw,136px);background:linear-gradient(#000,#0c0c0f 24%,#0b0b0e)}
+#workTitle{margin-bottom:clamp(30px,3vw,50px)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.project{border-radius:34px;overflow:hidden;position:relative;isolation:isolate;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 0 0 0 1px #ffffff12}
+.project .copy{padding:clamp(40px,4.2vw,64px) 16px 4px;z-index:2}
+.copy>span{font-size:15px;font-weight:550;letter-spacing:.03em;color:#a7bddf}
+.copy h3{font-size:clamp(32px,3.15vw,51px);letter-spacing:-.045em;line-height:1.25;margin:7px 0 12px}
+.copy p{font-size:clamp(16px,1.32vw,20px);color:#d3dcf0;line-height:1.55;text-wrap:balance}
+.copy .button{font-size:15px;padding:11px 21px;margin-top:25px}
+.visual{width:100%;pointer-events:none;position:relative;transition:transform .85s cubic-bezier(.2,.8,.3,1)}
+.visual>svg,.monogram>svg{width:100%;height:auto}
+@media (hover:hover){.project:hover .visual{transform:translateY(-5px) scale(1.035)}}
+.countdown{grid-column:1/-1;min-height:clamp(460px,44vw,596px);display:grid;grid-template-columns:49% 51%;text-align:left;background:radial-gradient(ellipse 50% 96% at 82% 105%,#d0a1ff 1%,#806bff 23%,#313c97 48%,transparent 86%),radial-gradient(ellipse 49% 108% at 75% 67%,#313978 6%,#151a3f 52%,transparent 100%),linear-gradient(120deg,#121321,#0d1026)}
+.countdown .copy{padding:72px 0 72px 16%}
+.countdown h3{font-size:clamp(43px,4.45vw,68px);margin:12px 0 16px;line-height:1.2;background:linear-gradient(100deg,white 11%,#dfdfff 52%,#b6afff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.countdown .button{background:#f5f5f7;color:#151328;margin-top:32px}
+.countdown .visual{height:100%;container-type:inline-size}
+.device{width:62%;aspect-ratio:1/2.03;position:absolute;top:13%;left:13%;transform:perspective(1250px) rotateY(-12deg) rotateZ(12deg);filter:drop-shadow(-3cqw 5cqw 5cqw #0008)}
+.shell,.display{position:absolute;inset:0;border-radius:10.3cqw}
+.shell{background:linear-gradient(118deg,#252447 2%,#d5dafa 6%,#545575 11%,#e8edff 23%,#8b8aaa 35%,#36365e 49%,#eeeaff 64%,#8376b3 86%);box-shadow:-.95cqw .65cqw .2cqw #373858,-1.35cqw 1cqw .35cqw #8686b5,inset 0 0 .5cqw #fff}
+.shell:before{content:"";position:absolute;left:-1.3cqw;top:32cqw;width:1cqw;height:8cqw;border-radius:1cqw;background:linear-gradient(90deg,#37395a,#d6d6ef);box-shadow:0 11cqw #787aaf,0 -13cqw #777aa4}
+.display{inset:.8cqw;border:1.35cqw solid #060608;border-radius:9.65cqw;overflow:hidden;background:radial-gradient(ellipse at 25% 65%,#32429780,transparent 60%),linear-gradient(165deg,#181933,#05081b 50%,#311d64);text-align:center;color:white}
+.bar{display:flex;margin:2.3cqw auto 0;align-items:center;width:79%;justify-content:space-between;font:600 2.45cqw Arial}
+.bar svg{width:10cqw}.bar i{display:block;margin-left:1cqw;background:#000;height:4.8cqw;width:17cqw;border-radius:5cqw;position:relative}
+.bar i:after{content:"";position:absolute;right:1.5cqw;top:1.25cqw;height:2.3cqw;width:2.3cqw;background:radial-gradient(circle at 40% 45%,#2f3270,#070a1c 56%);border-radius:50%}
+.screen-name{font-size:3.1cqw;margin:5.5cqw 0 4cqw;font-weight:600}
+.clock{width:47cqw;height:47cqw;border-radius:50%;margin:auto;padding:1.1cqw;position:relative;background:conic-gradient(from 15deg,#9de8ff,#6d9cff,#e4bbff,#a179ff,#85cfff,#9de8ff);box-shadow:0 0 5cqw #8186f6aa,0 0 1cqw #bcd9ff}
+.clockface{height:100%;border-radius:50%;box-shadow:inset 0 0 6cqw #7b7aff80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 45% 90%,#242a62,#0a0c24 72%)}
+.clockface:before{content:"";position:absolute;inset:2cqw;border-radius:50%;background:repeating-conic-gradient(#c5d6ff90 0 .45deg,transparent .55deg 4deg);mask:radial-gradient(circle closest-side,transparent 93%,#000 94%);animation:spin 75s linear infinite}
+.clockface small{font-size:2.8cqw;color:#dedfff;letter-spacing:.25cqw}
+.clockface b{font:500 18cqw/1.09 Arial,sans-serif;letter-spacing:-1cqw;padding-right:1cqw;background:linear-gradient(166deg,#fff 20%,#b6d6ff 57%,#b198ff 92%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.task{margin:6cqw auto;width:84%;display:flex;align-items:center;gap:2cqw;padding:3cqw;border-radius:3.4cqw;border:1px solid #fff2;background:#fff1;font-size:2.6cqw}
+.task i{height:2.8cqw;width:2.8cqw;border-radius:50%;border:.3cqw solid #b0baff}
+@keyframes spin{to{transform:rotate(1turn)}}
+.schedule{background:linear-gradient(153deg,#fcfcff,#edf3ff 50%,#cedcf8);color:#141722}
+.schedule .visual{margin:22px auto 5%}
+.schedule .copy>span{color:#535c6f}.schedule .copy p{color:#41485a}
+.earth{background:radial-gradient(ellipse at 50% 78%,#0d224b,#020818 65%,#050a13)}
+.earth .visual{margin:22px auto 5%}
+#about{background:#fafafc;color:#1d1d1f;overflow:hidden}
+.bio{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center;padding:clamp(84px,8.5vw,140px) 0}
+.story h2{font-size:21px;letter-spacing:0;color:#515157}
+.story .lead{font-size:clamp(32px,3.35vw,53px);letter-spacing:-.045em;line-height:1.23;font-weight:650;color:#161619;margin:18px 0 27px}
+.story p{color:#5b5b60;font-size:clamp(16px,1.33vw,20px);line-height:1.75;margin:16px 0 0;max-width:25em}
+#contact{text-align:center;background:radial-gradient(ellipse 72% 60% at 50% 118%,#609fff 0%,#132c60 40%,#071022 60%,#0000 85%),#000;padding:clamp(90px,10vw,160px) 0 clamp(118px,12vw,192px)}
+#contact h2{font-size:clamp(50px,6vw,94px);margin:0 0 22px}
+#contact small{display:block;color:#9d9da8;margin-top:13px;font-size:13px}
+#contact svg{width:19px}
+footer{background:#060609;color:#a8a8ae;border-top:1px solid #ffffff26}
+footer .bound{font-size:13px;height:85px;gap:28px}
+footer span{margin-right:auto}
+.reveal.ready{animation:up .95s cubic-bezier(.22,.68,.26,1) both}
+html:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;width:min(610px,94vw);margin:auto;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0;color:#1d1d1f;background:#fff;border:none;border-radius:30px;box-shadow:0 35px 95px #0006}
+dialog::backdrop{background:#02030a80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+dialog[open]{animation:up .36s both}
+.close{width:37px;height:37px;display:grid;place-items:center;position:sticky;top:17px;margin:17px 17px -54px auto;border-radius:50%;background:#e9e9ed;color:#39393e;z-index:5}
+.close:hover{background:#d9dade}
+.detail-content{padding:52px 42px 45px}
+.detail-content h2{font-size:36px;margin:0 12px 15px 0}
+.demo p{font-size:17px;line-height:1.7;color:#62626b}
+.demo label,.legend,.demo .status{font-size:14px}
+.preview{margin:25px 0 20px;border-radius:22px;padding:32px 16px;text-align:center}
+.daydemo{background:radial-gradient(ellipse at 60% 125%,#7259c4,#151940 68%,#0b0f25);color:#f5f5f7}
+.counter strong{font:500 86px/1.1 Arial;letter-spacing:-5px;margin-right:4px}
+#task{display:block;margin:12px 0 4px}
+.demo input{accent-color:#0071e3;width:100%;margin:15px 0 5px;padding:0}
+.legend{display:flex;justify-content:space-between;color:#606069}
+.classdemo{position:relative;height:218px;overflow:hidden;background:#f5f5f7;font-size:14px;line-height:1.5;text-align:left}
+.rows{position:absolute;inset:20px 12px;display:grid;grid-template-rows:80px 80px auto;color:#666670;font-variant-numeric:tabular-nums}
+.rows span:after{content:'';display:block;margin:-10px 0 0 52px;border-top:1px solid #dedee6}
+.lesson{position:absolute;top:32px;height:76px;width:calc(50% - 46px);left:68px;background:#dceaff;color:#20427b;padding:12px 9px;border-radius:13px;font-weight:600;transition:transform .5s,width .5s,background .5s,color .5s}
+.lesson small{display:block;margin-top:5px;font-weight:400;font-size:12px}
+.elective{background:#ffdee2;color:#a11c36;left:calc(50% + 30px)}
+.fixed .lesson{width:calc(100% - 83px)}
+.fixed .elective{transform:translate(calc(-50% - 3.5px),80px);background:#cdf5df;color:#12583d}
+.switch{display:flex;background:#ededf1;border-radius:16px;padding:4px}
+.switch button{width:50%;background:transparent;border-radius:12px;padding:9px 2px;font-size:15px}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #0002;color:#005dbd}
+.demo .status{margin-top:14px;text-align:center}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:8px}
+.zones div{background:linear-gradient(#162047,#030717);color:white;padding:25px 0;border-radius:18px}
+.zones .sun{background:linear-gradient(#b9dcff,#f5f9ff);color:#102354}
+.zones b{display:block;font:500 clamp(23px,6vw,38px)/1.6 Arial;letter-spacing:-1px}
+.zones small{font-size:13px}
+@media(max-width:960px){
+.gallery{gap:16px}.project{border-radius:26px}.countdown .copy{padding-left:12%}.countdown .device{width:72%;left:11%;top:19%}
+.bio{grid-template-columns:42% 52%;gap:6%}.story .lead{font-size:3.65vw}.stage{height:clamp(660px,87svh,870px)}
+}
+@media(max-width:730px){
+.bound{width:90%}nav{gap:18px;height:57px;font-size:14px}nav .brand{font-size:21px}nav .button{font-size:13px;padding:7px 14px}
+.stage{height:clamp(618px,calc(100svh - 58px),830px)}
+.words{padding-top:clamp(75px,12svh,115px)}.words h1{font-size:10.65vw;margin:20px auto}.intro{font-size:17px;max-width:13.7em;margin-bottom:26px}
+.planet,.ring{width:220%;left:-60%;height:76%}.actions .button{font-size:15px;padding:12px 21px}.sign{font-size:11px;letter-spacing:3px}
+.gallery{display:block}.project,.countdown{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;margin:0 auto 18px}
+.project:last-child{margin-bottom:0}
+.project .copy{padding:36px 11px 0}
+.copy h3{font-size:clamp(32px,7.6vw,43px);margin:7px 0 8px}.copy p{font-size:16px}.copy>span{font-size:14px}.copy .button{margin-top:20px;font-size:14px;padding:10px 19px}
+.countdown .visual{height:auto;aspect-ratio:1.11;max-width:500px}.countdown .device{width:60%;left:16%;top:13%}
+.schedule .visual,.earth .visual{margin:16px 0 6%;max-width:510px}
+.bio{display:flex;flex-direction:column;padding:58px 0 70px;gap:32px}.monogram{width:78%;max-width:350px}.story{width:92%;max-width:430px}.story .lead{font-size:clamp(28px,7.8vw,40px);margin:12px 0 20px}.story h2{font-size:18px}.story p{font-size:16px}
+#contact p{font-size:16px}footer .bound{gap:17px;font-size:13px;height:74px}
+.detail-content{padding:57px 20px 32px}.detail-content h2{font-size:30px}.demo p{font-size:16px}.lesson{font-size:13px;padding:10px 5px}.lesson small{font-size:11px}.switch button{font-size:14px}
+}
+@media(max-width:355px){.bound{width:92%}nav{gap:14px}.copy p{font-size:15px}.story .lead{font-size:26px}.detail-content{padding-inline:12px}.lesson small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Scroll scenes. The default layout also works without JavaScript. */
+.sequence{grid-column:1/-1;min-width:0}
+.lines{display:grid;align-items:center}
+.lines>div{grid-area:1/1}
+.second,.timeline,.phone-glint,.aurora{display:none}
+.sequence .countdown{margin-bottom:0}
+@media(max-width:730px){.sequence{margin-bottom:18px}}
+@media (prefers-reduced-motion:no-preference) {
+  .motion .stage .words,.motion .sphere{animation-fill-mode:backwards}
+  .motion .sequence::after{content:"";display:block;height:clamp(720px,124svh,1340px)}
+  .motion .countdown{position:sticky;top:var(--pin,80px);height:clamp(455px,min(76svh,55vw),690px);min-height:0;transform:translateZ(0)}
+  .motion .countdown .visual{transform:none;transition:none;margin-inline:auto;max-width:var(--visual-width,100%)}
+  .motion .device{transform-origin:50% 31%;backface-visibility:hidden}
+  .motion .device,.motion .phone-glint,.motion .aurora,.motion .clockface b{will-change:transform}
+  .motion .countdown .second{display:block;opacity:0}
+  .motion .countdown .lines{min-width:0}
+  .motion .countdown .task{white-space:nowrap}
+  .motion .countdown .clockface{overflow:hidden}
+  .motion .countdown .clockface b{font-variant-numeric:tabular-nums;display:block}
+  .motion .phone-glint{display:block;position:absolute;inset:-16% -75%;background:linear-gradient(108deg,transparent 34%,#d5eaff0c 41%,#eeeaff35 48%,#fff1 52%,transparent 63%);pointer-events:none}
+  .motion .aurora{display:block;position:absolute;inset:-35%;background:radial-gradient(ellipse 39% 52% at 73% 56%,#a8cfffaa 0%,#5764fd88 25%,#4b29ca55 52%,transparent 85%);pointer-events:none}
+  .motion .timeline{display:block;position:absolute;left:7.85%;bottom:9%;height:3px;background:#d7e1ff38;width:clamp(94px,12%,158px);border-radius:4px;overflow:hidden}
+  .motion .timeline i{display:block;inset:0;position:absolute;background:linear-gradient(90deg,#91afff,#fff);transform-origin:left;border-radius:4px}
+  .motion .schedule .visual,.motion .earth .visual,.motion .monogram{transition:none;transform-origin:50% 55%}
+  .motion .project:focus-within .copy,.motion .project:focus-within .button,.motion .actions:focus-within{opacity:1!important}
+  .motion #contact{overflow:hidden;position:relative;isolation:isolate;background:#000}
+  .motion #contact:before{content:"";position:absolute;inset:0 -15%;background:radial-gradient(ellipse 67% 63% at 50% 118%,#7ec3ff 0%,#1f4697 40%,#091433 60%,#0000 85%);transform:scale(var(--light,1));transform-origin:50% 100%;pointer-events:none;z-index:-1}
+  @media (max-width:960px) and (min-width:731px){
+    .motion .countdown{height:clamp(432px,53vw,520px)}
+    .motion .countdown .device{top:13%;left:10%;width:70%}
+    .motion .countdown .copy{padding-left:10%}
+    .motion .countdown .copy p{font-size:15px}
+    .motion .timeline{left:5%}
+  }
+  @media (max-width:730px) {
+    .motion .sequence::after{height:clamp(520px,102svh,890px)}
+    .motion .countdown{height:auto}
+    .motion .countdown .visual{aspect-ratio:auto;height:clamp(292px,min(107vw,51svh),480px);max-width: min(100%,55svh,488px)}
+    .motion .countdown .device{top:14%;width:62%;left:16%}
+    .motion .countdown .copy{padding-top:31px;width:100%}
+    .motion .countdown .button{margin-top:18px}
+    .motion .countdown .lines p{font-size:clamp(14px,3.9vw,16px)}
+    .motion .timeline{left:calc(50% - 45px);width:90px;bottom:auto;top:0;height:2px}
+    .motion .aurora{background:radial-gradient(ellipse 42% 43% at 53% 75%,#afceffbb,#5b60fc88 38%,#4b29ca38 68%,transparent 85%)}
+  }
+  @media (max-height:585px) {
+    .motion .sequence::after{display:none}
+    .motion .countdown{position:relative;top:auto}
+    .motion .timeline{display:none}
+  }
+}</style>
+</head>
+<body id="top">
+<header><nav aria-label="主导航" class="bound"><a class="brand" href="#top" aria-label="凯，返回首页">凯</a><a href="#works">作品</a><a href="#about">关于我</a><a href="#contact" class="button">联系我</a></nav></header>
+<main>
+<section class="stage" aria-labelledby="headline">
+<div class="words">
+<p class="hi">你好，我是凯。</p>
+<h1 id="headline">让学习，动起来。</h1>
+<p class="intro">交互动效设计师，<wbr>专注于教育产品与数字体验。</p>
+<div class="actions"><a href="#works" class="button">探索作品</a><a href="#about" class="button ghost">了解更多</a></div>
+</div>
+<div class="sphere" aria-hidden="true"><div class="ring"></div><div class="ring alt"></div><div class="planet"></div><div class="light"></div></div>
+<div class="sign">KAI <i></i> MOTION DESIGN</div>
+</section>
+<section id="works" aria-labelledby="workTitle">
+<div class="bound">
+<h2 id="workTitle" class="reveal">精选作品</h2>
+<div class="gallery">
+<div class="sequence">
+<article class="project countdown">
+<div class="aurora" aria-hidden="true"></div>
+<div class="copy"><span>迎新体验</span>
+<div class="lines">
+<div class="first"><h3>开学倒计时</h3><p>开学前的八天，该准备些什么？</p></div>
+<div class="second" aria-hidden="true"><h3>一天一件事</h3><p>从确认报到，到设好第一天的闹钟。</p></div>
+</div>
+<button class="details button" aria-label="查看开学倒计时" aria-haspopup="dialog">查看作品</button></div>
+<div class="visual" aria-hidden="true"><div class="device"><div class="shell"><div class="display">
+<div class="bar"><strong>9:41</strong><i></i><svg viewBox="0 0 60 15" fill="white"><path d="M0 13V9H3V13ZM4 13V7H7V13ZM8 13V5H11V13ZM12 13V2H15V13Z"/><path d="M19 5Q26 -2 34 5L26.5 13Z"/><rect x="39" y="3" width="18" height="10" rx="3" fill="none" stroke="white"/><rect x="41" y="5" width="14" height="6" rx="1.5"/><path d="M58 6h1v4h-1z"/></svg></div>
+<div class="screen-name">新学期</div>
+<div class="clock"><div class="clockface"><small>距离开学</small><b>08</b><small>天</small></div></div>
+<div class="task"><i></i><span>今天 · 确认报到时间</span></div>
+<div class="phone-glint"></div>
+</div></div></div></div>
+<div class="timeline" aria-hidden="true"><i></i></div>
+</article>
+</div>
+<article class="project schedule reveal">
+<div class="copy"><span>教务工具</span><h3>课表实验室</h3><p>错开冲突的课，安排好这一周。</p><button class="details button" aria-label="查看课表实验室" aria-haspopup="dialog">查看作品</button></div>
+<div class="visual" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
+<defs>
+<linearGradient id="calmetal" x2="0.13" y2="1"><stop stop-color="#aeb2b6"/><stop offset=".018" stop-color="#fff"/><stop offset=".12" stop-color="#babdc2"/><stop offset=".3" stop-color="#757a80"/><stop offset=".55" stop-color="#eeeff0"/><stop offset=".9" stop-color="#868990"/><stop offset=".97" stop-color="#fbfbff"/><stop offset="1" stop-color="#656771"/></linearGradient>
+<linearGradient id="calframe" x2=".9" y2="1"><stop stop-color="#2b2e33"/><stop offset=".4" stop-color="#0a0b0d"/><stop offset=".9" stop-color="#131416"/><stop offset="1" stop-color="#24252b"/></linearGradient>
+<linearGradient id="calscreen" x1="0" x2=".15" y2="1"><stop stop-color="#f6f8fd"/><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="#fdfdff"/></linearGradient>
+<linearGradient id="calshine" x2=".7" y2=".55"><stop stop-color="white" stop-opacity=".13"/><stop offset=".6" stop-color="white" stop-opacity=".01"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<filter id="calshadow" x="-.2" y="-.25" width="1.4" height="1.5"><feGaussianBlur stdDeviation="11"/></filter>
+<filter id="calshadow2" x="-.2" y="-.25" width="1.4" height="1.5"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs>
+<g transform="rotate(-4 350 250)">
+<rect x="50" y="68" width="600" height="391" rx="32" fill="#29344c" opacity=".31" filter="url(#calshadow)"/>
+<rect x="44" y="56" width="610" height="400" rx="30" fill="#22324e" opacity=".22" filter="url(#calshadow2)"/>
+<g fill="#777b84" stroke="#45484d" stroke-width=".5"><rect x="40" y="86" width="6" height="27" rx="2"/><rect x="90" y="43" width="26" height="5" rx="2"/><rect x="122" y="43" width="26" height="5" rx="2"/></g>
+<rect x="42" y="45" width="616" height="409" rx="32" fill="url(#calmetal)" stroke="#777c83" stroke-width=".8"/>
+<rect x="44.5" y="47" width="611" height="403" rx="29" fill="url(#calframe)" stroke="#101117"/>
+<rect x="58" y="60.5" width="584" height="376" rx="17" fill="url(#calscreen)"/>
+<circle cx="350" cy="53.6" r="3.5" fill="#07080c" stroke="#31333a" stroke-width=".5"/><circle cx="350" cy="53.6" r="1.7" fill="#171e3b"/><circle cx="349.5" cy="53" r=".75" fill="#314375"/>
+<g fill="#15171e">
+<text x="77" y="77" font-size="8.2" font-weight="600">9:41  　10月16日 周三</text>
+<path d="M584 71q5-4.4 10 0l-5 5.3Z" fill="none" stroke="#222" stroke-width="1"/><path d="M586 73q3-2.6 6 0l-3 3Z"/>
+<text x="597" y="76" font-size="7.7" font-weight="600">98%</text><rect x="615" y="69.6" width="13" height="6.6" rx="1.7" fill="none" stroke="#666" stroke-width=".6"/><rect x="616" y="70.6" width="10.8" height="4.6" rx="1"/><path d="M629 71.5v3" stroke="#666"/>
+<text x="78" y="113" font-size="23" font-weight="700" letter-spacing="-.6">课表实验室</text>
+<text x="208" y="111" font-size="11.5" font-weight="500" fill="#737989">秋季学期 · 第 7 周</text>
+<g transform="translate(379 92)"><rect width="130" height="26" rx="13" fill="#eaedf4"/><rect x="44" y="2" width="42" height="22" rx="11" fill="#fff" stroke="#dde0e6" stroke-width=".7"/>
+<g font-size="11" text-anchor="middle" font-weight="500"><text x="22" y="17">日</text><text x="65" y="17" font-weight="700">周</text><text x="108" y="17">月</text></g></g>
+<g fill="#1473ec"><text x="566" y="110" text-anchor="middle" font-size="13" font-weight="600">今天</text>
+<path d="m539 99-5 5 5 5m54-10 5 5-5 5" fill="none" stroke="#1473ec" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="621" cy="104" r="12"/><path d="M615 104h12m-6-6v12" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/></g>
+<path d="M58 131H642" stroke="#e2e5eb"/>
+<text x="77" y="163" font-size="12" font-weight="600" fill="#737989">10月</text>
+<path d="M115 180V414" stroke="#e6e8ef"/><g text-anchor="middle" transform="translate(166 0)"><text y="148" font-size="10.5" fill="#737989" font-weight="500">周一</text><text y="170" font-size="15" font-weight="600" fill="#252834">14</text></g><path d="M217 180V414" stroke="#e6e8ef"/><g text-anchor="middle" transform="translate(268 0)"><text y="148" font-size="10.5" fill="#737989" font-weight="500">周二</text><text y="170" font-size="15" font-weight="600" fill="#252834">15</text></g><path d="M319 180V414" stroke="#e6e8ef"/><g text-anchor="middle" transform="translate(370 0)"><text y="148" font-size="10.5" fill="#ef612e" font-weight="500">周三</text><circle cy="165" r="12" fill="#f76531"/><text y="170" font-size="15" font-weight="600" fill="white">16</text></g><path d="M421 180V414" stroke="#e6e8ef"/><g text-anchor="middle" transform="translate(472 0)"><text y="148" font-size="10.5" fill="#737989" font-weight="500">周四</text><text y="170" font-size="15" font-weight="600" fill="#252834">17</text></g><path d="M523 180V414" stroke="#e6e8ef"/><g text-anchor="middle" transform="translate(574 0)"><text y="148" font-size="10.5" fill="#737989" font-weight="500">周五</text><text y="170" font-size="15" font-weight="600" fill="#252834">18</text></g><path d="M115 183H625" stroke="#e6e8ef"/><text x="102" text-anchor="end" y="187" font-size="10.5" fill="#737989">08:00</text><path d="M115 240H625" stroke="#e6e8ef"/><text x="102" text-anchor="end" y="244" font-size="10.5" fill="#737989">09:00</text><path d="M115 297H625" stroke="#e6e8ef"/><text x="102" text-anchor="end" y="301" font-size="10.5" fill="#737989">10:00</text><path d="M115 354H625" stroke="#e6e8ef"/><text x="102" text-anchor="end" y="358" font-size="10.5" fill="#737989">11:00</text><path d="M115 411H625" stroke="#e6e8ef"/><text x="102" text-anchor="end" y="415" font-size="10.5" fill="#737989">12:00</text><g transform="translate(119 186)"><rect width="94" height="108" rx="8" fill="#d2e7ff"/><rect x="5" y="8" width="3" height="92" rx="1.5" fill="#57a0ff"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#194e91">视觉传达</text><text x="13" y="38" font-size="10.4" fill="#194e91">设计楼 A302</text></g><g transform="translate(119 314.25)"><rect width="94" height="79.5" rx="8" fill="#ccf1e5"/><rect x="5" y="8" width="3" height="63.5" rx="1.5" fill="#44b995"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#14654c">交互设计</text><text x="13" y="38" font-size="10.4" fill="#14654c">实验室 203</text></g><g transform="translate(221 214.5)"><rect width="94" height="51" rx="8" fill="#e9e0ff"/><rect x="5" y="8" width="3" height="35" rx="1.5" fill="#9a74eb"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#553493">设计史</text><text x="13" y="38" font-size="10.4" fill="#553493">文科楼 106</text></g><g transform="translate(221 300)"><rect width="94" height="108" rx="8" fill="#d2e7ff"/><rect x="5" y="8" width="3" height="92" rx="1.5" fill="#57a0ff"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#194e91">数字媒体</text><text x="13" y="38" font-size="10.4" fill="#194e91">设计楼 B201</text></g><g transform="translate(323 186)"><rect width="94" height="65.25" rx="8" fill="#ccf1e5"/><rect x="5" y="8" width="3" height="49.25" rx="1.5" fill="#44b995"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#14654c">大学英语</text><text x="13" y="38" font-size="10.4" fill="#14654c">文科楼 306</text></g><g transform="translate(323 300)"><rect width="94" height="79.5" rx="8" fill="#e9e0ff"/><rect x="5" y="8" width="3" height="63.5" rx="1.5" fill="#9a74eb"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#553493">动态设计</text><text x="13" y="38" font-size="10.4" fill="#553493">设计楼 A305</text></g><g transform="translate(425 214.5)"><rect width="94" height="108" rx="8" fill="#d2e7ff"/><rect x="5" y="8" width="3" height="92" rx="1.5" fill="#57a0ff"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#194e91">信息可视化</text><text x="13" y="38" font-size="10.4" fill="#194e91">实验室 201</text></g><g transform="translate(425 357)"><rect width="94" height="51" rx="8" fill="#ffe6d3"/><rect x="5" y="8" width="3" height="35" rx="1.5" fill="#f79757"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#944120">作品研讨</text><text x="13" y="38" font-size="10.4" fill="#944120">工作室 302</text></g><g transform="translate(527 186)"><rect width="94" height="51" rx="8" fill="#e9e0ff"/><rect x="5" y="8" width="3" height="35" rx="1.5" fill="#9a74eb"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#553493">设计心理学</text><text x="13" y="38" font-size="10.4" fill="#553493">文科楼 102</text></g><g transform="translate(527 271.5)"><rect width="94" height="108" rx="8" fill="#ccf1e5"/><rect x="5" y="8" width="3" height="92" rx="1.5" fill="#44b995"/><text x="13" y="21" font-size="12.7" font-weight="600" fill="#14654c">创意编程</text><text x="13" y="38" font-size="10.4" fill="#14654c">实验室 308</text></g><rect x="68" y="270" width="42" height="18" rx="9" fill="#f76531"/><text x="89" y="282.7" text-anchor="middle" fill="white" font-size="10.7" font-weight="600">09:41</text><circle cx="115" cy="279" r="3.4" fill="#f76531"/><path d="M115 279H625" stroke="#f76531" stroke-width="1.4"/>
+<rect x="286" y="428" width="128" height="3.3" rx="1.65" fill="#101010"/>
+</g><rect x="45" y="48" width="610" height="401" rx="28" fill="url(#calshine)"/></g></svg></div>
+</article>
+<article class="project earth reveal">
+<div class="copy"><span>地理互动</span><h3>纸飞机环球记</h3><p>沿着晨昏线，飞过三个时区。</p><button class="details button" aria-label="查看纸飞机环球记" aria-haspopup="dialog">查看作品</button></div>
+<div class="visual" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" fill="none">
+<defs>
+<radialGradient id="earthGlow"><stop offset=".57" stop-color="#0067ff" stop-opacity=".92"/><stop offset=".69" stop-color="#006aff" stop-opacity=".5"/><stop offset=".77" stop-color="#0050fb" stop-opacity=".17"/><stop offset=".91" stop-color="#003de9" stop-opacity="0"/></radialGradient>
+<radialGradient id="earthOcean" cx=".35" cy=".2" r=".77">
+<stop stop-color="#1646b5"/><stop offset=".33" stop-color="#092f94"/><stop offset=".66" stop-color="#071d60"/><stop offset="1" stop-color="#020a25"/></radialGradient>
+<radialGradient id="earthAir"><stop offset=".64" stop-color="#148cff" stop-opacity="0"/><stop offset=".89" stop-color="#1479ff" stop-opacity=".15"/><stop offset=".97" stop-color="#1c88ff" stop-opacity=".56"/><stop offset=".991" stop-color="#69c6ff" stop-opacity=".96"/><stop offset="1" stop-color="#e8f9ff"/></radialGradient>
+<linearGradient id="earthLight" x2=".48" y2="1"><stop stop-color="white"/><stop offset=".47" stop-color="#70c9ff"/><stop offset="1" stop-color="#2860d5"/></linearGradient>
+<linearGradient id="earthDark" x1=".16" x2=".74" y2="1"><stop offset=".22" stop-color="#000821" stop-opacity="0"/><stop offset=".79" stop-color="#00071d" stop-opacity=".21"/><stop offset="1" stop-color="#000413" stop-opacity=".94"/></linearGradient>
+<linearGradient id="earthTrack"><stop stop-color="#549fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="earthPaper" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".51" stop-color="#f7fbff"/><stop offset="1" stop-color="#89abe3"/></linearGradient>
+<filter id="earthBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<circle cx="350" cy="252" r="273" fill="url(#earthGlow)"/><g fill="#cceaff"><circle cx="72.4" cy="58.4" r="0.8" opacity="0.16"/>    <circle cx="681.6" cy="173.8" r="0.4" opacity="0.55"/><circle cx="309.0" cy="29.0" r="0.4" opacity="0.53"/>    <circle cx="124.4" cy="278.5" r="0.6" opacity="0.35"/> <circle cx="204.0" cy="55.3" r="1.0" opacity="0.16"/>     <circle cx="213.2" cy="436.7" r="0.7" opacity="0.52"/> <circle cx="327.5" cy="56.0" r="0.3" opacity="0.59"/>    <circle cx="235.5" cy="463.3" r="0.4" opacity="0.15"/><circle cx="173.5" cy="380.3" r="0.4" opacity="0.63"/><circle cx="656.2" cy="247.5" r="0.5" opacity="0.30"/> <circle cx="51.8" cy="132.5" r="1.2" opacity="0.60"/> <circle cx="33.2" cy="258.9" r="0.4" opacity="0.45"/> <circle cx="34.6" cy="189.5" r="0.3" opacity="0.64"/><circle cx="55.3" cy="449.6" r="0.8" opacity="0.41"/><circle cx="508.7" cy="447.4" r="0.5" opacity="0.52"/>    <circle cx="119.3" cy="456.9" r="0.5" opacity="0.65"/><circle cx="591.0" cy="137.3" r="0.9" opacity="0.41"/>   <circle cx="586.0" cy="248.4" r="0.4" opacity="0.27"/><circle cx="628.1" cy="319.1" r="1.0" opacity="0.21"/><circle cx="459.0" cy="53.5" r="0.4" opacity="0.38"/> <circle cx="490.7" cy="430.6" r="1.1" opacity="0.51"/><circle cx="589.3" cy="372.7" r="0.6" opacity="0.67"/>   <circle cx="354.5" cy="48.1" r="1.0" opacity="0.41"/><circle cx="572.3" cy="70.3" r="1.0" opacity="0.48"/>  <circle cx="442.9" cy="62.9" r="0.8" opacity="0.41"/><circle cx="410.1" cy="36.9" r="0.8" opacity="0.33"/>   <circle cx="120.5" cy="187.7" r="1.2" opacity="0.22"/><circle cx="53.2" cy="69.4" r="0.9" opacity="0.67"/><circle cx="581.3" cy="280.8" r="0.7" opacity="0.39"/>  <circle cx="656.6" cy="212.0" r="0.9" opacity="0.51"/><circle cx="444.2" cy="32.2" r="0.6" opacity="0.30"/><circle cx="611.4" cy="126.7" r="0.4" opacity="0.31"/><circle cx="71.2" cy="231.3" r="1.1" opacity="0.45"/><circle cx="153.9" cy="404.4" r="0.3" opacity="0.32"/><circle cx="525.9" cy="138.9" r="1.0" opacity="0.20"/><circle cx="39.5" cy="264.1" r="0.6" opacity="0.23"/>  <circle cx="135.4" cy="236.3" r="0.9" opacity="0.17"/><circle cx="38.1" cy="299.7" r="0.4" opacity="0.26"/><circle cx="140.6" cy="448.9" r="0.3" opacity="0.63"/> </g>
+<g transform="rotate(-21 350 265)"><path d="M41 265a309 94 0 0 1 618 0" stroke="#91ceff" stroke-opacity=".43" stroke-width="1.25"/></g>
+<circle cx="350" cy="265" r="193" fill="url(#earthOcean)"/>
+<circle cx="350" cy="265" r="193" fill="url(#earthAir)"/>
+<g stroke-linecap="round" stroke="url(#earthLight)"><path stroke-width="2.0" d="M277.0 402.7h.01M277.5 396.3h.01M273.7 392.4h.01M257.5 386.4h.01M270.0 388.4h.01M275.2 385.6h.01M321.1 389.6h.01M325.9 389.8h.01M243.2 376.6h.01M255.1 378.9h.01M285.1 383.2h.01M289.6 383.7h.01M244.2 373.2h.01M252.1 374.7h.01M264.5 376.8h.01M273.1 378.0h.01M277.5 378.6h.01M286.4 379.6h.01M291.0 380.1h.01M319.0 382.1h.01M245.4 369.7h.01M249.4 370.5h.01M253.4 371.2h.01M257.5 371.9h.01M265.9 373.2h.01M274.5 374.4h.01M330.1 378.7h.01M250.8 366.9h.01M259.0 368.3h.01M271.8 370.2h.01M276.2 370.7h.01M280.6 371.3h.01M332.0 374.8h.01M232.9 359.4h.01M240.5 361.0h.01M252.4 363.3h.01M256.5 364.0h.01M260.7 364.7h.01M278.0 367.0h.01M282.5 367.5h.01M287.0 368.0h.01M296.2 368.9h.01M324.4 370.6h.01M334.0 370.9h.01M230.8 354.9h.01M238.3 356.6h.01M284.6 363.7h.01M289.1 364.2h.01M293.7 364.6h.01M326.7 366.7h.01M331.5 366.8h.01M336.3 366.9h.01M232.6 351.3h.01M236.3 352.2h.01M273.5 358.4h.01M246.3 350.0h.01M275.9 354.5h.01M298.6 356.8h.01M331.8 358.5h.01M232.9 343.2h.01M240.6 344.8h.01M231.5 338.6h.01M235.3 339.5h.01M247.1 341.8h.01M255.3 343.2h.01M263.8 344.5h.01M268.1 345.0h.01M272.5 345.6h.01M281.4 346.6h.01M295.1 348.0h.01M245.8 337.2h.01M249.9 337.9h.01M275.6 341.7h.01M233.0 330.3h.01M236.8 331.1h.01M248.8 333.4h.01M261.3 335.4h.01M283.3 338.1h.01M287.9 338.6h.01M224.7 324.0h.01M228.4 324.9h.01M247.9 328.8h.01M277.8 333.1h.01M296.1 334.9h.01M224.0 319.4h.01M259.6 326.2h.01M286.1 329.5h.01M295.3 330.3h.01M299.9 330.7h.01M238.6 318.1h.01M263.3 322.2h.01M267.7 322.8h.01M290.1 325.3h.01M299.3 326.1h.01M304.0 326.4h.01M492.8 310.2h.01M226.9 311.0h.01M254.5 316.3h.01M271.7 318.8h.01M280.6 319.8h.01M285.1 320.3h.01M299.0 321.5h.01M303.6 321.8h.01M495.8 304.7h.01M226.7 306.3h.01M242.1 309.6h.01M254.4 311.7h.01M258.6 312.3h.01M289.6 316.1h.01M308.2 317.5h.01M485.9 303.1h.01M489.2 302.2h.01M219.5 299.9h.01M246.2 305.7h.01M250.3 306.4h.01M258.6 307.7h.01M285.0 311.0h.01M489.3 297.5h.01M216.3 294.4h.01M223.3 296.2h.01M230.7 297.9h.01M238.4 299.5h.01M258.9 303.0h.01M271.9 304.8h.01M276.3 305.3h.01M299.1 307.5h.01M308.5 308.2h.01M313.2 308.4h.01M482.7 294.6h.01M486.1 293.7h.01M489.4 292.7h.01M223.8 291.5h.01M231.2 293.2h.01M238.9 294.9h.01M250.9 297.1h.01M255.1 297.7h.01M259.3 298.4h.01M276.8 300.7h.01M299.6 302.8h.01M313.7 303.8h.01M479.5 290.7h.01M489.7 287.9h.01M217.3 285.1h.01M220.8 286.0h.01M228.0 287.8h.01M231.8 288.6h.01M243.4 291.0h.01M273.0 295.5h.01M300.3 298.1h.01M328.8 299.6h.01M201.8 275.5h.01M218.0 280.5h.01M248.3 287.1h.01M252.4 287.8h.01M273.9 290.8h.01M287.4 292.3h.01M305.9 293.8h.01M315.4 294.3h.01M320.1 294.6h.01M324.9 294.7h.01M487.4 279.0h.01M199.7 269.9h.01M205.7 272.0h.01M212.1 274.0h.01M229.8 278.5h.01M249.3 282.4h.01M261.9 284.4h.01M288.5 287.6h.01M302.4 288.7h.01M311.8 289.3h.01M316.5 289.6h.01M425.4 286.1h.01M484.8 274.9h.01M203.7 266.4h.01M216.6 270.3h.01M220.0 271.3h.01M238.5 275.6h.01M280.7 282.0h.01M289.8 282.9h.01M193.4 257.5h.01M199.0 259.7h.01M201.9 260.8h.01M243.9 271.7h.01M247.9 272.5h.01M277.7 276.8h.01M286.8 277.8h.01M300.6 279.0h.01M305.3 279.3h.01M310.0 279.6h.01M333.8 280.6h.01M419.2 277.2h.01M428.0 276.1h.01M200.3 255.2h.01M203.2 256.3h.01M206.2 257.3h.01M209.4 258.3h.01M215.9 260.3h.01M226.4 263.1h.01M233.8 264.8h.01M237.6 265.6h.01M241.5 266.4h.01M266.3 270.5h.01M288.5 273.1h.01M297.7 273.9h.01M416.3 272.6h.01M429.7 271.1h.01M487.6 259.3h.01M493.9 257.2h.01M201.8 250.7h.01M207.8 252.8h.01M217.5 255.8h.01M239.3 261.0h.01M251.2 263.3h.01M281.4 267.5h.01M299.7 269.2h.01M309.0 269.9h.01M318.5 270.4h.01M413.7 268.1h.01M497.9 250.8h.01M209.5 248.4h.01M219.3 251.3h.01M226.2 253.1h.01M237.3 255.7h.01M270.2 261.3h.01M279.0 262.4h.01M283.5 262.9h.01M339.9 266.3h.01M415.8 263.0h.01M429.1 261.4h.01M480.2 251.5h.01M483.5 250.5h.01M490.0 248.5h.01M496.1 246.4h.01M205.3 241.9h.01M208.3 242.9h.01M211.4 243.9h.01M214.5 244.9h.01M228.2 248.7h.01M235.6 250.4h.01M239.4 251.2h.01M243.3 252.0h.01M251.3 253.5h.01M276.8 257.3h.01M294.9 259.2h.01M313.6 260.5h.01M332.8 261.3h.01M342.4 261.5h.01M413.5 258.4h.01M435.6 255.6h.01M471.2 248.8h.01M474.8 247.9h.01M481.7 246.0h.01M491.3 243.0h.01M196.2 233.1h.01M204.3 236.4h.01M207.2 237.5h.01M210.3 238.5h.01M213.4 239.5h.01M219.9 241.5h.01M237.9 245.9h.01M257.8 249.7h.01M274.9 252.2h.01M292.9 254.1h.01M302.2 254.9h.01M311.5 255.5h.01M316.3 255.8h.01M354.7 256.7h.01M429.3 251.6h.01M433.6 251.0h.01M437.9 250.4h.01M479.9 241.5h.01M203.6 231.0h.01M212.4 234.2h.01M215.6 235.2h.01M229.2 239.0h.01M232.8 239.8h.01M240.3 241.5h.01M256.2 244.6h.01M260.3 245.2h.01M286.5 248.6h.01M319.1 251.1h.01M343.1 251.8h.01M418.7 248.1h.01M431.8 246.4h.01M436.1 245.8h.01M464.1 240.6h.01M211.7 228.8h.01M246.8 237.9h.01M250.8 238.7h.01M254.8 239.4h.01M276.0 242.6h.01M284.9 243.6h.01M308.0 245.6h.01M322.2 246.4h.01M331.8 246.8h.01M355.9 247.0h.01M403.4 244.8h.01M430.2 241.8h.01M473.4 233.3h.01M483.4 230.4h.01M492.6 227.3h.01M208.2 222.5h.01M220.5 226.6h.01M223.9 227.5h.01M227.3 228.5h.01M230.8 229.4h.01M245.7 232.8h.01M266.1 236.4h.01M283.6 238.6h.01M288.1 239.1h.01M306.5 240.7h.01M311.2 241.0h.01M315.9 241.3h.01M320.7 241.5h.01M339.9 242.1h.01M406.5 239.6h.01M420.0 238.2h.01M424.5 237.7h.01M437.3 235.8h.01M449.6 233.7h.01M453.6 232.9h.01M468.5 229.6h.01M475.5 227.7h.01M478.8 226.8h.01M482.1 225.8h.01M485.2 224.8h.01M488.3 223.7h.01M496.8 220.5h.01M202.6 215.0h.01M205.2 216.1h.01M208.0 217.2h.01M210.8 218.3h.01M223.3 222.3h.01M233.6 225.1h.01M286.8 234.2h.01M305.2 235.8h.01M343.4 237.4h.01M396.0 235.7h.01M409.8 234.5h.01M423.2 233.0h.01M427.6 232.4h.01M463.7 225.8h.01M492.8 216.9h.01M213.5 214.1h.01M226.2 218.1h.01M233.1 220.0h.01M281.4 228.7h.01M308.8 231.3h.01M327.8 232.3h.01M332.6 232.4h.01M394.9 231.0h.01M399.5 230.6h.01M422.1 228.3h.01M430.8 227.1h.01M447.3 224.3h.01M462.6 221.1h.01M476.5 217.4h.01M479.7 216.4h.01M482.8 215.4h.01M485.9 214.3h.01M491.6 212.2h.01M216.4 210.0h.01M219.5 211.0h.01M225.9 213.0h.01M229.2 214.0h.01M239.9 216.7h.01M255.3 219.9h.01M259.3 220.7h.01M267.6 222.0h.01M271.9 222.7h.01M285.0 224.3h.01M298.6 225.7h.01M326.9 227.5h.01M331.7 227.6h.01M375.1 227.4h.01M379.8 227.2h.01M425.6 223.0h.01M468.8 214.6h.01M472.2 213.6h.01M481.8 210.6h.01M487.7 208.5h.01M219.5 206.0h.01M225.8 208.0h.01M288.9 220.0h.01M355.1 223.2h.01M359.9 223.1h.01M374.4 222.7h.01M437.5 216.4h.01M445.6 214.9h.01M460.9 211.6h.01M480.8 205.8h.01M492.0 201.5h.01M214.0 198.8h.01M222.7 202.0h.01M225.9 203.0h.01M232.5 204.9h.01M235.9 205.9h.01M311.4 217.2h.01M340.1 218.4h.01M354.6 218.5h.01M359.4 218.4h.01M420.0 214.2h.01M470.5 204.1h.01M482.9 200.0h.01M226.1 198.0h.01M232.6 200.0h.01M239.5 201.9h.01M297.2 211.4h.01M306.4 212.2h.01M315.8 212.8h.01M320.6 213.1h.01M339.7 213.7h.01M354.2 213.8h.01M359.1 213.7h.01M392.4 212.2h.01M423.9 208.9h.01M432.4 207.6h.01M444.6 205.4h.01M448.5 204.7h.01M456.0 203.0h.01M469.9 199.3h.01M473.1 198.3h.01M479.2 196.2h.01M484.8 194.1h.01M215.2 188.8h.01M233.0 195.1h.01M236.3 196.1h.01M239.8 197.0h.01M330.0 208.8h.01M358.9 209.1h.01M363.7 209.0h.01M368.6 208.9h.01M378.1 208.5h.01M401.5 206.8h.01M423.7 204.2h.01M444.3 200.7h.01M466.0 195.4h.01M472.5 193.5h.01M481.3 190.3h.01M221.4 186.2h.01M224.2 187.3h.01M227.2 188.3h.01M240.2 192.3h.01M292.6 201.6h.01M311.0 203.2h.01M315.7 203.5h.01M320.5 203.8h.01M334.8 204.4h.01M349.3 204.6h.01M368.6 204.2h.01M401.5 202.2h.01M406.0 201.7h.01M415.0 200.7h.01M440.1 196.7h.01M455.3 193.4h.01M474.9 187.6h.01M231.0 184.6h.01M320.7 199.2h.01M330.2 199.6h.01M335.0 199.8h.01M354.4 200.0h.01M364.0 199.8h.01M373.6 199.5h.01M383.1 199.0h.01M401.7 197.5h.01M406.2 197.1h.01M410.7 196.6h.01M432.1 193.5h.01M440.1 192.0h.01M267.6 188.8h.01M271.7 189.5h.01M297.8 192.9h.01M325.9 194.9h.01M335.4 195.3h.01M340.3 195.4h.01M364.4 195.3h.01M369.2 195.1h.01M378.7 194.7h.01M415.4 191.4h.01M444.0 186.5h.01M461.8 181.9h.01M476.6 176.7h.01M285.1 186.9h.01M303.0 188.9h.01M307.6 189.3h.01M336.0 190.8h.01M360.2 190.9h.01M365.0 190.8h.01M379.3 190.2h.01M388.7 189.6h.01M402.5 188.3h.01M407.0 187.9h.01M411.4 187.3h.01M420.1 186.1h.01M424.3 185.5h.01M432.5 184.1h.01M436.5 183.3h.01M451.5 180.0h.01M473.4 172.9h.01M478.6 170.6h.01M228.4 168.5h.01M257.5 177.4h.01M269.1 179.8h.01M290.2 183.0h.01M313.0 185.2h.01M322.4 185.8h.01M356.1 186.5h.01M365.7 186.3h.01M394.0 184.7h.01M407.6 183.3h.01M424.8 180.9h.01M433.0 179.4h.01M451.6 175.2h.01M461.5 172.3h.01M270.1 175.4h.01M282.5 177.5h.01M323.3 181.5h.01M337.7 182.0h.01M376.2 181.5h.01M408.4 178.7h.01M421.3 176.9h.01M429.5 175.5h.01M437.3 173.9h.01M444.8 172.2h.01M448.3 171.3h.01M451.8 170.4h.01M461.4 167.4h.01M467.2 165.3h.01M242.7 163.9h.01M271.2 171.1h.01M275.2 171.8h.01M287.8 173.8h.01M324.4 177.2h.01M372.5 177.3h.01M413.6 173.6h.01M441.6 168.4h.01M452.0 165.6h.01M455.2 164.6h.01M458.3 163.6h.01M247.3 160.7h.01M383.2 172.4h.01M418.8 168.4h.01M423.0 167.7h.01M434.8 165.4h.01M442.1 163.7h.01M455.3 159.8h.01M240.2 153.3h.01M248.9 156.5h.01M252.1 157.5h.01M255.4 158.4h.01M258.9 159.4h.01M266.2 161.1h.01M270.0 161.9h.01M282.0 164.2h.01M303.7 167.1h.01M327.0 168.8h.01M346.2 169.3h.01M360.7 169.2h.01M365.5 169.1h.01M379.8 168.4h.01M398.3 166.8h.01M411.5 165.2h.01M435.5 160.7h.01M442.6 159.0h.01M446.0 158.0h.01M452.4 156.0h.01M247.6 151.3h.01M250.7 152.3h.01M271.5 157.9h.01M292.0 161.4h.01M309.8 163.4h.01M323.8 164.5h.01M343.0 165.1h.01M352.6 165.2h.01M357.5 165.1h.01M381.3 164.1h.01M416.9 160.1h.01M432.6 157.0h.01M436.3 156.1h.01M252.5 148.3h.01M258.9 150.3h.01M262.3 151.2h.01M298.0 158.0h.01M335.0 160.9h.01M339.8 161.0h.01M349.5 161.1h.01M359.2 161.0h.01M364.0 160.9h.01M373.5 160.5h.01M382.9 159.9h.01M392.2 159.1h.01M414.0 156.3h.01M429.8 153.2h.01M433.5 152.3h.01M437.0 151.4h.01M440.4 150.5h.01M267.6 148.2h.01M271.2 149.1h.01M282.8 151.5h.01M291.1 152.9h.01M317.9 155.9h.01M322.6 156.2h.01M332.1 156.7h.01M361.0 157.0h.01M370.6 156.6h.01M389.3 155.3h.01M402.7 153.8h.01M407.0 153.2h.01M411.3 152.5h.01M423.3 150.3h.01M430.8 148.6h.01M251.0 138.3h.01M262.8 142.5h.01M301.7 150.3h.01M315.2 151.7h.01M408.6 148.8h.01M412.8 148.2h.01M416.8 147.4h.01M424.5 145.8h.01M431.8 144.1h.01M268.2 139.7h.01M326.7 148.6h.01M331.4 148.8h.01M341.0 149.2h.01M374.6 148.5h.01M379.3 148.2h.01M384.0 147.8h.01M406.1 145.2h.01M410.3 144.5h.01M429.3 140.4h.01M288.9 140.4h.01M297.2 141.7h.01M310.3 143.4h.01M319.5 144.3h.01M328.9 144.9h.01M333.6 145.1h.01M348.1 145.4h.01M352.9 145.4h.01M362.6 145.3h.01M403.7 141.6h.01M407.9 140.9h.01M415.9 139.4h.01M423.4 137.7h.01M430.3 135.9h.01M436.6 133.9h.01M321.8 140.7h.01M336.0 141.5h.01M379.1 140.6h.01M397.1 138.7h.01M434.2 130.3h.01M297.6 134.1h.01M301.8 134.7h.01M329.0 137.5h.01M333.7 137.7h.01M343.3 138.0h.01M353.0 138.1h.01M362.6 137.8h.01M367.4 137.7h.01M386.0 136.3h.01M411.4 132.4h.01M415.2 131.6h.01M418.8 130.7h.01M284.5 127.6h.01M308.6 132.0h.01M317.6 133.0h.01M331.6 134.0h.01M341.2 134.4h.01M346.0 134.5h.01M370.0 133.9h.01M401.3 130.5h.01M420.1 126.4h.01M426.5 124.4h.01M283.6 123.4h.01M324.9 130.1h.01M329.6 130.4h.01M334.3 130.6h.01M343.9 131.0h.01M348.7 131.0h.01M353.6 131.0h.01M358.4 130.9h.01M363.2 130.8h.01M367.9 130.5h.01M372.7 130.2h.01M395.1 127.8h.01M403.3 126.4h.01M418.0 123.0h.01M421.3 122.0h.01M309.6 125.0h.01M332.4 127.1h.01M361.2 127.4h.01M375.4 126.6h.01M380.0 126.2h.01M409.0 121.5h.01M292.5 118.1h.01M300.0 119.8h.01M325.9 123.3h.01M344.9 124.3h.01M368.9 123.7h.01M382.7 122.5h.01M403.4 119.1h.01M311.0 118.3h.01M338.3 120.8h.01M347.9 121.1h.01M389.7 118.2h.01M322.7 116.6h.01M355.9 117.9h.01M360.7 117.7h.01M370.2 117.2h.01M374.8 116.8h.01M399.8 112.9h.01M321.3 113.3h.01M344.7 114.8h.01M377.8 113.4h.01M386.4 112.2h.01M357.7 111.8h.01"/><path stroke-width="1.2" d="M256.5 402.3h.01M492.0 386.5h.01M493.0 383.7h.01M500.5 377.0h.01M495.2 377.5h.01M497.5 376.3h.01M501.7 373.9h.01M496.3 374.1h.01M503.0 370.6h.01M504.3 367.1h.01M508.2 364.7h.01M498.7 367.0h.01M507.6 362.3h.01M509.6 361.1h.01M502.4 362.1h.01M509.0 358.6h.01M503.8 358.2h.01M506.1 357.1h.01M512.4 353.5h.01M520.6 341.5h.01M522.1 337.2h.01M522.0 334.0h.01M528.0 322.2h.01M517.5 291.4h.01M525.9 286.6h.01M517.6 286.7h.01M527.8 280.7h.01M522.1 274.7h.01M180.3 271.2h.01M529.6 259.7h.01M526.3 257.1h.01M528.0 255.8h.01M176.5 253.8h.01M526.4 251.8h.01M175.7 248.1h.01M524.9 247.7h.01M526.5 246.5h.01M175.1 242.4h.01M176.4 237.9h.01M182.0 241.6h.01M176.2 232.2h.01M182.9 226.0h.01M506.1 166.9h.01M495.1 165.9h.01M492.2 162.1h.01M487.7 159.6h.01M489.2 158.3h.01M486.2 154.5h.01M487.5 153.3h.01M480.0 153.3h.01M483.2 150.7h.01M485.7 148.2h.01M486.7 146.9h.01M489.3 140.2h.01M475.2 150.7h.01M477.0 149.5h.01M481.5 145.7h.01M479.5 140.6h.01M480.5 139.3h.01M481.3 137.9h.01M477.3 135.5h.01M478.5 132.8h.01M469.7 136.9h.01M473.2 133.0h.01M474.0 131.7h.01M474.7 130.3h.01M475.1 129.0h.01M468.0 131.8h.01M470.0 129.2h.01M470.7 127.9h.01M458.9 133.1h.01M462.2 130.6h.01M465.9 126.8h.01M467.3 124.1h.01M467.7 122.8h.01M459.2 126.9h.01M461.6 124.4h.01M462.5 123.0h.01M463.3 121.7h.01M463.8 120.4h.01M456.2 123.2h.01M457.4 122.0h.01M458.4 120.7h.01M459.1 119.3h.01M451.7 120.9h.01M455.6 115.7h.01M445.7 119.8h.01M449.8 116.0h.01M450.7 114.7h.01M452.2 110.7h.01M439.2 118.7h.01M442.8 116.2h.01M444.2 115.0h.01M447.2 111.1h.01M447.7 109.7h.01M448.1 107.1h.01M447.9 105.7h.01M438.2 114.0h.01M439.8 112.7h.01M442.1 110.1h.01M443.8 106.2h.01M443.9 104.8h.01M436.7 109.2h.01M437.8 107.9h.01M438.6 106.6h.01M439.2 105.3h.01M439.6 104.0h.01M439.7 102.6h.01M439.0 100.0h.01M264.9 99.0h.01M264.6 100.3h.01M430.8 108.4h.01M434.3 104.5h.01M434.9 103.2h.01M435.3 101.8h.01M435.4 100.5h.01M269.2 97.3h.01M272.4 105.2h.01M274.0 106.4h.01M426.3 106.3h.01M431.0 98.4h.01M430.8 97.1h.01M273.5 95.7h.01M273.4 97.0h.01M276.0 102.3h.01M415.4 107.8h.01M424.6 101.7h.01M426.6 97.7h.01M277.9 94.1h.01M277.9 95.5h.01M413.1 104.6h.01M420.1 99.7h.01M422.1 95.7h.01M422.1 94.4h.01M282.4 92.7h.01M412.7 100.3h.01M416.7 96.5h.01M417.3 95.2h.01M417.6 92.5h.01M287.1 90.1h.01M286.9 91.5h.01M287.5 94.1h.01M403.7 100.9h.01M412.2 94.7h.01M291.7 91.6h.01M292.3 92.9h.01M389.7 102.1h.01M296.7 86.6h.01M296.2 87.9h.01M296.4 90.6h.01M391.4 98.4h.01M301.3 85.6h.01M300.8 87.0h.01M300.8 88.3h.01M301.3 89.6h.01M383.1 97.7h.01M386.5 96.7h.01M310.1 85.4h.01M311.3 88.1h.01M314.9 84.8h.01M316.5 87.4h.01M319.7 83.0h.01M319.7 84.4h.01M320.4 85.7h.01M325.2 81.3h.01"/><path stroke-width="1.6" d="M260.5 403.1h.01M268.6 404.5h.01M272.8 405.2h.01M252.5 398.5h.01M256.4 399.3h.01M260.4 400.0h.01M248.6 394.6h.01M252.5 395.4h.01M256.4 396.2h.01M264.7 394.4h.01M273.2 395.7h.01M245.2 387.4h.01M249.0 388.2h.01M269.4 391.8h.01M278.0 393.0h.01M282.4 393.5h.01M241.9 383.3h.01M253.5 385.7h.01M261.6 387.1h.01M278.7 389.6h.01M246.3 380.8h.01M250.2 381.6h.01M258.3 383.1h.01M235.8 374.9h.01M259.2 379.6h.01M263.4 380.3h.01M327.1 386.2h.01M233.0 370.7h.01M240.4 372.4h.01M248.1 374.0h.01M241.5 368.9h.01M270.2 373.8h.01M283.4 375.5h.01M235.2 363.7h.01M263.2 369.0h.01M285.1 371.8h.01M229.3 358.5h.01M236.7 360.2h.01M244.4 361.8h.01M273.6 366.5h.01M234.5 355.8h.01M246.1 358.2h.01M275.6 362.7h.01M303.0 365.4h.01M244.1 353.7h.01M248.1 354.5h.01M227.1 346.0h.01M234.6 347.7h.01M242.3 349.3h.01M254.4 351.5h.01M258.6 352.1h.01M236.8 344.0h.01M244.6 345.5h.01M251.2 342.5h.01M226.6 333.2h.01M241.8 336.5h.01M254.0 338.6h.01M225.6 328.6h.01M229.2 329.5h.01M503.1 320.0h.01M243.8 328.1h.01M256.1 330.2h.01M227.7 320.2h.01M235.2 321.9h.01M499.3 312.6h.01M227.2 315.6h.01M489.6 311.2h.01M496.0 309.2h.01M515.3 301.6h.01M219.6 309.2h.01M238.3 313.4h.01M512.7 298.3h.01M519.8 294.8h.01M515.2 292.6h.01M524.0 287.8h.01M226.8 301.7h.01M230.5 302.5h.01M485.9 298.4h.01M507.4 291.3h.01M510.1 290.2h.01M519.8 285.6h.01M522.0 284.4h.01M524.0 283.2h.01M510.2 285.4h.01M517.6 282.0h.01M519.9 280.8h.01M522.0 279.6h.01M213.3 288.8h.01M227.4 292.4h.01M486.4 288.9h.01M513.0 279.4h.01M515.4 278.3h.01M517.8 277.1h.01M182.5 272.4h.01M195.3 278.0h.01M235.6 289.4h.01M476.4 286.7h.01M486.8 283.9h.01M185.5 268.9h.01M198.8 274.5h.01M208.0 277.6h.01M211.2 278.6h.01M228.8 283.1h.01M236.4 284.8h.01M520.4 265.9h.01M194.0 267.7h.01M202.6 270.9h.01M208.9 273.0h.01M178.4 255.1h.01M187.2 259.8h.01M200.7 265.3h.01M209.9 268.4h.01M213.2 269.4h.01M223.6 272.2h.01M227.2 273.1h.01M498.3 265.7h.01M524.7 253.0h.01M183.7 252.9h.01M188.3 255.3h.01M208.0 262.9h.01M214.5 264.8h.01M228.5 268.5h.01M501.9 259.4h.01M178.7 244.8h.01M180.6 246.1h.01M182.7 247.3h.01M187.2 249.6h.01M192.1 251.9h.01M197.5 254.1h.01M212.6 259.3h.01M219.3 261.2h.01M178.1 239.1h.01M180.0 240.4h.01M191.0 246.3h.01M193.6 247.4h.01M198.9 249.7h.01M214.2 254.8h.01M228.0 258.5h.01M231.7 259.4h.01M485.5 254.9h.01M491.9 252.9h.01M495.0 251.9h.01M500.8 249.8h.01M521.7 239.3h.01M181.5 236.0h.01M190.1 240.7h.01M197.8 244.1h.01M203.4 246.3h.01M222.7 252.2h.01M486.8 249.5h.01M521.9 233.7h.01M185.1 232.8h.01M187.2 234.0h.01M189.5 235.2h.01M191.8 236.3h.01M199.6 239.7h.01M494.3 242.0h.01M184.8 227.2h.01M189.0 229.6h.01M191.3 230.8h.01M223.3 242.4h.01M469.4 244.3h.01M476.5 242.5h.01M483.3 240.6h.01M492.7 237.5h.01M182.9 220.5h.01M186.7 222.9h.01M195.7 227.6h.01M198.2 228.8h.01M200.8 229.9h.01M209.4 233.1h.01M222.2 237.1h.01M481.7 236.0h.01M488.1 234.0h.01M491.1 233.0h.01M499.6 229.7h.01M184.9 216.2h.01M188.7 218.7h.01M190.8 219.9h.01M193.1 221.1h.01M197.8 223.4h.01M200.4 224.5h.01M203.1 225.6h.01M218.0 230.8h.01M221.3 231.8h.01M224.6 232.8h.01M486.6 229.4h.01M495.4 226.2h.01M498.1 225.1h.01M188.9 213.3h.01M190.9 214.5h.01M197.7 218.0h.01M200.1 219.1h.01M211.2 223.5h.01M214.2 224.6h.01M217.3 225.6h.01M491.2 222.7h.01M499.4 219.4h.01M501.9 218.2h.01M191.2 209.1h.01M197.7 212.7h.01M216.8 220.3h.01M220.0 221.4h.01M477.6 222.1h.01M480.8 221.1h.01M484.0 220.1h.01M495.5 215.8h.01M498.1 214.7h.01M502.9 212.4h.01M511.2 207.6h.01M195.7 206.2h.01M200.2 208.6h.01M205.2 210.8h.01M219.6 216.2h.01M222.9 217.2h.01M236.6 220.9h.01M451.3 223.6h.01M506.0 205.2h.01M196.2 201.0h.01M205.4 205.6h.01M465.3 215.5h.01M493.1 206.3h.01M495.7 205.2h.01M498.1 204.0h.01M502.6 201.7h.01M208.3 201.6h.01M213.7 203.8h.01M216.5 204.9h.01M229.1 209.0h.01M243.2 212.6h.01M441.6 215.7h.01M457.2 212.5h.01M467.9 209.8h.01M211.3 197.7h.01M216.8 199.9h.01M219.7 200.9h.01M441.0 210.9h.01M463.7 206.0h.01M476.9 202.1h.01M480.0 201.0h.01M502.1 190.8h.01M204.8 189.2h.01M211.9 192.7h.01M217.2 194.9h.01M223.1 197.0h.01M229.3 199.0h.01M452.3 203.8h.01M482.1 195.2h.01M494.7 189.5h.01M212.6 187.7h.01M217.8 190.0h.01M223.5 192.1h.01M226.6 193.1h.01M229.7 194.2h.01M243.3 197.9h.01M484.0 189.2h.01M486.6 188.1h.01M489.1 186.9h.01M493.6 184.6h.01M495.7 183.4h.01M213.5 182.8h.01M216.0 184.0h.01M218.6 185.1h.01M233.4 190.3h.01M462.3 191.6h.01M468.8 189.6h.01M477.8 186.5h.01M492.5 179.6h.01M501.1 173.4h.01M234.1 185.6h.01M237.4 186.6h.01M444.0 191.2h.01M458.6 187.7h.01M477.2 181.6h.01M479.9 180.5h.01M489.4 175.9h.01M498.1 169.7h.01M499.4 168.4h.01M220.7 175.5h.01M252.1 185.6h.01M447.8 185.6h.01M458.4 182.9h.01M471.0 178.9h.01M481.7 174.4h.01M484.0 173.3h.01M221.9 170.9h.01M224.5 172.0h.01M227.1 173.1h.01M280.8 186.3h.01M458.3 178.1h.01M464.7 176.1h.01M467.8 175.1h.01M470.6 174.0h.01M490.7 163.4h.01M221.0 165.1h.01M225.8 167.4h.01M261.2 178.2h.01M277.3 181.2h.01M436.9 178.6h.01M440.7 177.8h.01M455.0 174.2h.01M458.3 173.3h.01M464.5 171.2h.01M467.5 170.2h.01M472.9 168.0h.01M475.5 166.8h.01M484.2 162.1h.01M486.0 160.8h.01M490.5 157.1h.01M227.3 162.9h.01M229.9 164.0h.01M235.4 166.2h.01M278.3 176.8h.01M455.1 169.4h.01M477.1 160.7h.01M479.2 159.5h.01M483.0 157.1h.01M239.7 162.9h.01M259.7 168.7h.01M481.7 152.0h.01M484.5 149.5h.01M241.3 158.6h.01M244.2 159.6h.01M250.6 161.7h.01M253.9 162.6h.01M264.7 165.3h.01M438.5 164.6h.01M445.6 162.7h.01M458.3 158.7h.01M461.2 157.7h.01M463.9 156.6h.01M466.5 155.4h.01M473.3 151.9h.01M480.2 146.9h.01M482.6 144.4h.01M243.0 154.4h.01M245.9 155.4h.01M273.9 162.7h.01M402.7 166.3h.01M455.4 155.0h.01M463.6 151.7h.01M468.3 149.3h.01M470.4 148.1h.01M474.1 145.7h.01M244.8 150.2h.01M253.8 153.3h.01M257.1 154.3h.01M260.5 155.3h.01M264.1 156.2h.01M399.7 162.5h.01M404.1 161.9h.01M446.5 153.3h.01M460.7 147.9h.01M471.1 141.9h.01M474.1 139.4h.01M475.4 138.1h.01M249.5 147.2h.01M265.8 152.2h.01M281.1 155.4h.01M368.8 160.7h.01M409.8 156.9h.01M426.0 154.0h.01M443.7 149.5h.01M446.9 148.5h.01M455.4 145.3h.01M468.2 138.1h.01M254.5 144.3h.01M257.6 145.4h.01M286.9 152.2h.01M295.4 153.5h.01M299.7 154.1h.01M365.8 156.8h.01M393.9 154.8h.01M398.3 154.3h.01M415.4 151.8h.01M437.8 146.8h.01M441.1 145.8h.01M457.6 139.3h.01M461.7 136.9h.01M465.2 134.4h.01M273.2 145.3h.01M280.8 147.0h.01M420.7 146.6h.01M428.2 145.0h.01M441.6 141.1h.01M447.4 139.0h.01M452.5 136.7h.01M456.9 134.4h.01M463.6 129.4h.01M464.8 128.1h.01M256.0 135.6h.01M275.2 141.6h.01M279.0 142.4h.01M286.8 144.0h.01M290.8 144.7h.01M299.3 146.0h.01M317.3 147.9h.01M336.2 149.0h.01M401.9 145.8h.01M418.3 143.0h.01M432.7 139.5h.01M436.0 138.5h.01M439.1 137.5h.01M442.0 136.4h.01M454.1 130.7h.01M456.0 129.4h.01M457.7 128.2h.01M253.3 129.7h.01M293.0 141.1h.01M301.5 142.3h.01M419.7 138.6h.01M439.5 132.8h.01M442.2 131.7h.01M444.8 130.6h.01M449.4 128.2h.01M451.4 127.0h.01M276.1 133.5h.01M303.7 138.8h.01M331.2 141.3h.01M355.3 141.7h.01M369.7 141.2h.01M401.4 138.1h.01M409.6 136.7h.01M413.6 135.9h.01M442.2 127.0h.01M448.5 123.4h.01M263.4 124.9h.01M319.6 136.8h.01M338.5 137.9h.01M381.5 136.7h.01M390.5 135.8h.01M431.8 126.8h.01M437.2 124.6h.01M439.6 123.4h.01M441.9 122.2h.01M443.9 121.0h.01M304.3 131.4h.01M313.1 132.5h.01M336.3 134.2h.01M365.2 134.2h.01M388.4 132.3h.01M397.1 131.2h.01M409.3 129.0h.01M413.0 128.2h.01M423.4 125.4h.01M432.2 122.2h.01M437.1 119.9h.01M445.5 113.7h.01M320.2 129.7h.01M339.1 130.8h.01M386.4 129.0h.01M390.8 128.4h.01M407.2 125.6h.01M411.0 124.8h.01M427.2 119.9h.01M441.1 111.4h.01M289.7 121.2h.01M327.7 126.8h.01M337.1 127.4h.01M341.9 127.5h.01M346.8 127.6h.01M388.9 125.2h.01M393.2 124.5h.01M401.4 123.1h.01M412.6 120.6h.01M424.9 116.5h.01M427.4 115.4h.01M431.8 113.0h.01M308.1 121.3h.01M312.4 121.9h.01M316.8 122.4h.01M330.6 123.7h.01M359.4 124.2h.01M364.1 124.0h.01M378.2 123.0h.01M407.1 118.3h.01M417.0 115.3h.01M419.9 114.3h.01M271.2 103.9h.01M299.0 116.1h.01M319.7 119.4h.01M324.2 119.9h.01M343.1 121.0h.01M357.6 121.0h.01M362.4 120.8h.01M367.1 120.6h.01M371.8 120.2h.01M376.5 119.8h.01M385.4 118.8h.01M393.8 117.5h.01M405.2 115.1h.01M411.9 113.1h.01M424.5 107.5h.01M277.4 103.5h.01M305.7 114.1h.01M327.3 117.0h.01M346.3 117.9h.01M351.1 117.9h.01M388.0 115.2h.01M406.8 111.0h.01M417.8 106.6h.01M308.7 111.3h.01M312.7 112.0h.01M325.8 113.8h.01M349.5 114.9h.01M359.2 114.7h.01M363.9 114.5h.01M373.3 113.8h.01M382.2 112.8h.01M407.9 106.9h.01M311.7 108.7h.01M362.4 111.6h.01M367.2 111.4h.01M376.3 110.5h.01M380.7 109.9h.01M392.8 107.8h.01M405.8 103.8h.01M319.0 106.9h.01M356.2 109.0h.01M370.4 108.2h.01M379.3 107.1h.01M383.5 106.5h.01M387.5 105.7h.01M398.0 103.0h.01M408.2 98.5h.01M293.3 94.2h.01M369.1 105.5h.01M382.0 103.7h.01M393.1 101.2h.01M396.2 100.1h.01M401.5 97.9h.01M384.5 100.3h.01M394.3 97.4h.01M389.5 95.7h.01"/><path stroke-width="1.4" d="M264.5 403.8h.01M264.4 400.7h.01M268.6 401.4h.01M260.4 396.9h.01M264.5 397.6h.01M268.7 398.3h.01M277.2 399.5h.01M494.1 380.6h.01M256.6 393.0h.01M260.6 393.7h.01M241.5 386.5h.01M498.6 373.0h.01M245.7 384.1h.01M497.5 370.7h.01M254.2 382.3h.01M501.1 365.9h.01M239.5 375.8h.01M247.1 377.4h.01M251.1 378.2h.01M510.4 354.7h.01M234.0 367.2h.01M509.7 351.8h.01M511.9 350.6h.01M500.2 321.0h.01M511.2 316.6h.01M496.3 313.6h.01M517.7 300.4h.01M519.9 299.3h.01M524.1 296.9h.01M526.0 295.6h.01M515.2 297.1h.01M524.0 292.4h.01M526.0 291.2h.01M519.8 290.2h.01M512.7 289.0h.01M515.2 287.9h.01M526.0 281.9h.01M515.3 283.1h.01M520.0 275.9h.01M184.8 273.5h.01M187.3 274.7h.01M518.0 272.1h.01M520.2 270.9h.01M178.8 265.4h.01M180.9 266.6h.01M528.0 261.0h.01M177.5 259.6h.01M179.5 260.8h.01M181.7 262.0h.01M183.9 263.2h.01M188.8 265.5h.01M191.3 266.6h.01M529.6 254.6h.01M180.4 256.3h.01M182.6 257.5h.01M184.9 258.6h.01M192.3 262.1h.01M195.0 263.2h.01M528.1 250.5h.01M177.5 249.3h.01M179.5 250.5h.01M181.5 251.7h.01M190.8 256.4h.01M523.1 248.9h.01M176.8 243.6h.01M184.1 242.8h.01M188.6 245.2h.01M523.4 238.0h.01M177.8 233.5h.01M179.6 234.7h.01M183.5 237.2h.01M192.6 241.9h.01M200.6 245.2h.01M520.1 234.9h.01M179.4 229.1h.01M181.2 230.3h.01M183.1 231.6h.01M194.3 237.5h.01M518.6 230.5h.01M520.4 229.3h.01M181.1 224.8h.01M188.8 224.1h.01M193.0 215.7h.01M195.3 216.8h.01M205.4 221.4h.01M193.2 210.3h.01M193.6 205.0h.01M503.9 206.4h.01M198.3 202.2h.01M200.5 203.3h.01M202.9 204.5h.01M490.4 207.4h.01M504.6 200.5h.01M203.3 199.3h.01M205.7 200.5h.01M483.8 204.8h.01M499.2 198.0h.01M501.3 196.8h.01M204.0 194.2h.01M485.7 198.9h.01M500.1 192.0h.01M207.0 190.4h.01M214.5 193.8h.01M492.4 190.7h.01M498.9 187.1h.01M475.5 192.4h.01M491.4 185.7h.01M480.6 185.4h.01M488.1 182.0h.01M484.9 178.2h.01M215.9 173.2h.01M479.2 175.6h.01M486.2 172.1h.01M488.3 170.9h.01M490.2 169.7h.01M219.5 169.7h.01M480.9 169.5h.01M487.2 165.9h.01M477.8 165.7h.01M482.2 163.3h.01M232.5 165.2h.01M469.9 164.2h.01M472.4 163.0h.01M481.2 158.3h.01M484.7 155.8h.01M231.5 159.6h.01M234.1 160.7h.01M461.3 162.5h.01M464.1 161.5h.01M474.1 156.9h.01M476.2 155.7h.01M478.2 154.5h.01M487.6 145.6h.01M238.4 157.5h.01M478.7 148.2h.01M483.6 143.1h.01M484.4 141.7h.01M472.3 146.9h.01M475.7 144.4h.01M477.2 143.1h.01M478.4 141.9h.01M481.8 136.6h.01M452.6 151.2h.01M455.5 150.1h.01M463.1 146.7h.01M469.4 143.1h.01M472.7 140.6h.01M476.4 136.8h.01M478.0 134.1h.01M246.7 146.2h.01M449.9 147.5h.01M460.3 143.0h.01M462.5 141.8h.01M466.5 139.4h.01M471.1 135.6h.01M472.2 134.3h.01M455.2 140.4h.01M459.7 138.1h.01M463.6 135.6h.01M466.7 133.1h.01M469.1 130.5h.01M471.2 126.6h.01M253.7 139.4h.01M454.8 135.6h.01M460.7 131.9h.01M250.8 133.4h.01M449.8 133.1h.01M452.1 131.9h.01M460.5 125.6h.01M426.9 136.8h.01M447.2 129.4h.01M453.2 125.8h.01M454.8 124.5h.01M459.7 118.0h.01M437.0 129.2h.01M439.7 128.1h.01M444.5 125.8h.01M450.2 122.1h.01M453.0 119.6h.01M454.1 118.3h.01M455.0 117.0h.01M456.0 114.3h.01M422.3 129.8h.01M425.7 128.8h.01M428.8 127.8h.01M447.3 118.5h.01M448.6 117.3h.01M281.0 126.7h.01M429.5 123.3h.01M434.7 121.1h.01M441.1 117.5h.01M446.5 112.4h.01M287.1 124.3h.01M290.8 125.2h.01M399.3 127.2h.01M424.3 120.9h.01M429.8 118.8h.01M432.3 117.6h.01M434.5 116.4h.01M436.5 115.2h.01M442.9 108.8h.01M415.9 119.6h.01M419.1 118.6h.01M422.1 117.6h.01M429.7 114.2h.01M433.7 111.8h.01M435.3 110.5h.01M296.1 119.0h.01M395.6 120.7h.01M399.6 119.9h.01M413.9 116.4h.01M422.6 113.2h.01M427.2 110.8h.01M429.1 109.6h.01M432.2 107.1h.01M433.4 105.8h.01M302.8 116.9h.01M315.3 118.9h.01M333.6 120.6h.01M417.7 111.0h.01M422.5 108.7h.01M427.8 105.0h.01M429.0 103.7h.01M430.6 101.1h.01M430.9 99.7h.01M331.9 117.3h.01M379.3 116.3h.01M396.1 113.7h.01M419.9 105.4h.01M421.8 104.2h.01M423.3 103.0h.01M425.5 100.4h.01M426.2 99.0h.01M404.9 107.9h.01M415.3 103.5h.01M417.2 102.2h.01M418.8 101.0h.01M421.1 98.4h.01M282.4 94.1h.01M399.8 105.9h.01M403.0 104.9h.01M408.4 102.7h.01M410.7 101.5h.01M414.4 99.1h.01M415.7 97.8h.01M417.6 93.8h.01M288.3 95.4h.01M394.8 104.0h.01M401.0 102.0h.01M406.1 99.7h.01M409.9 97.2h.01M412.9 93.3h.01M399.0 99.1h.01M403.6 96.7h.01M297.2 91.9h.01M380.7 101.1h.01M306.2 88.8h.01M307.4 90.1h.01M381.6 95.2h.01M384.8 94.2h.01M315.4 86.2h.01"/><path stroke-width="1.0" d="M489.7 387.7h.01M494.1 385.3h.01M496.1 384.1h.01M497.3 381.3h.01M499.2 380.0h.01M496.3 379.5h.01M498.5 378.3h.01M499.7 375.1h.01M503.6 372.7h.01M505.4 371.4h.01M507.1 370.2h.01M500.9 371.8h.01M505.0 369.4h.01M506.8 368.1h.01M499.8 369.5h.01M502.1 368.3h.01M510.0 363.4h.01M511.6 362.2h.01M503.4 364.7h.01M505.6 363.5h.01M511.4 359.9h.01M513.1 358.6h.01M504.7 361.0h.01M506.9 359.8h.01M511.0 357.3h.01M512.8 356.1h.01M514.5 354.9h.01M516.1 353.6h.01M508.3 355.9h.01M516.0 351.0h.01M513.8 349.4h.01M515.7 348.2h.01M517.5 347.0h.01M519.1 345.7h.01M522.0 343.2h.01M523.2 341.9h.01M515.3 345.3h.01M517.2 344.0h.01M519.0 342.8h.01M523.5 339.0h.01M524.7 337.7h.01M518.7 339.7h.01M526.2 333.4h.01M523.6 332.8h.01M525.1 331.5h.01M526.5 330.2h.01M527.7 328.9h.01M527.9 325.6h.01M530.6 319.6h.01M531.6 318.3h.01M531.9 314.8h.01M507.4 173.2h.01M506.7 165.6h.01M489.1 141.6h.01M485.9 137.8h.01M466.7 125.5h.01M451.4 113.3h.01M451.9 112.0h.01M448.0 108.4h.01M447.5 104.4h.01M443.5 107.5h.01M443.7 103.5h.01M443.3 102.2h.01M442.6 100.9h.01M262.0 98.2h.01M438.3 98.7h.01M267.2 95.1h.01M265.4 97.7h.01M435.2 99.2h.01M434.7 97.8h.01M434.0 96.5h.01M271.4 93.3h.01M270.4 94.6h.01M269.6 96.0h.01M269.0 98.6h.01M429.9 102.4h.01M428.4 93.1h.01M275.7 91.7h.01M273.9 94.3h.01M426.6 96.4h.01M426.4 95.1h.01M423.8 91.1h.01M280.0 90.2h.01M279.0 91.5h.01M278.3 92.8h.01M278.1 96.8h.01M421.8 97.1h.01M421.8 93.1h.01M420.3 90.5h.01M419.0 89.2h.01M282.7 91.4h.01M282.8 95.4h.01M416.5 89.9h.01M288.7 87.5h.01M287.8 88.8h.01M287.0 92.8h.01M413.1 92.0h.01M413.0 90.7h.01M412.5 89.4h.01M292.2 87.6h.01M291.6 89.0h.01M291.5 90.3h.01M296.1 89.2h.01M302.2 84.3h.01M302.2 90.9h.01M305.8 84.8h.01M305.4 86.1h.01M305.6 87.5h.01M311.3 82.8h.01M310.4 84.1h.01M310.4 86.8h.01M315.9 82.2h.01M315.1 83.5h.01M320.5 81.7h.01M324.4 82.7h.01"/><path stroke-width="1.8" d="M272.8 402.1h.01M272.9 398.9h.01M281.5 400.1h.01M245.0 390.6h.01M248.7 391.4h.01M252.6 392.2h.01M268.9 395.1h.01M281.9 396.9h.01M253.0 389.0h.01M257.0 389.7h.01M261.0 390.5h.01M265.2 391.1h.01M249.5 384.9h.01M265.8 387.8h.01M274.3 389.0h.01M238.7 379.1h.01M242.5 380.0h.01M262.4 383.7h.01M266.6 384.4h.01M270.9 385.0h.01M284.0 386.7h.01M293.1 387.7h.01M267.6 380.9h.01M271.9 381.6h.01M280.7 382.7h.01M322.3 386.0h.01M236.6 371.5h.01M256.2 375.4h.01M260.3 376.1h.01M323.7 382.3h.01M328.5 382.5h.01M237.7 368.1h.01M261.7 372.6h.01M292.5 376.4h.01M320.6 378.3h.01M325.3 378.5h.01M231.5 362.9h.01M239.0 364.6h.01M242.9 365.4h.01M246.8 366.2h.01M254.9 367.6h.01M289.6 372.2h.01M248.4 362.6h.01M264.9 365.3h.01M269.2 365.9h.01M291.6 368.5h.01M329.2 370.8h.01M242.2 357.4h.01M250.2 358.9h.01M258.4 360.3h.01M271.2 362.2h.01M280.1 363.2h.01M298.3 365.0h.01M228.9 350.5h.01M252.2 355.2h.01M256.3 355.9h.01M260.5 356.6h.01M269.1 357.8h.01M277.9 358.9h.01M296.0 360.7h.01M300.7 361.1h.01M319.5 362.2h.01M324.3 362.4h.01M329.1 362.6h.01M333.9 362.8h.01M230.8 346.8h.01M250.3 350.8h.01M267.1 353.4h.01M271.5 354.0h.01M284.8 355.5h.01M289.4 356.0h.01M336.6 358.6h.01M256.9 347.7h.01M269.7 349.5h.01M283.0 351.1h.01M292.1 352.0h.01M296.8 352.4h.01M301.4 352.7h.01M239.2 340.3h.01M243.1 341.0h.01M259.6 343.8h.01M285.9 347.1h.01M290.5 347.6h.01M304.4 348.7h.01M230.3 334.1h.01M234.1 334.9h.01M262.5 339.9h.01M271.1 341.1h.01M303.0 344.2h.01M240.7 331.9h.01M244.7 332.7h.01M252.9 334.1h.01M257.1 334.7h.01M265.6 336.0h.01M270.0 336.6h.01M274.4 337.1h.01M505.9 318.9h.01M508.6 317.8h.01M232.1 325.7h.01M252.0 329.5h.01M260.4 330.8h.01M269.0 332.0h.01M273.4 332.6h.01M291.5 334.5h.01M231.4 321.1h.01M243.1 323.5h.01M247.1 324.2h.01M251.2 324.9h.01M281.6 329.0h.01M493.1 314.6h.01M219.9 313.8h.01M223.5 314.7h.01M230.9 316.5h.01M234.7 317.3h.01M242.6 318.8h.01M246.6 319.6h.01M276.5 323.9h.01M512.9 302.7h.01M223.2 310.1h.01M230.6 311.8h.01M234.4 312.6h.01M250.4 315.7h.01M267.3 318.2h.01M276.1 319.3h.01M294.3 321.1h.01M486.0 307.7h.01M489.3 306.7h.01M492.6 305.8h.01M510.2 299.4h.01M517.6 296.0h.01M219.5 304.6h.01M230.5 307.2h.01M238.1 308.8h.01M246.1 310.3h.01M276.0 314.7h.01M280.5 315.2h.01M285.0 315.6h.01M294.2 316.5h.01M492.5 301.2h.01M510.1 294.8h.01M512.7 293.7h.01M216.1 299.0h.01M223.1 300.8h.01M262.9 308.3h.01M267.2 308.9h.01M271.6 309.5h.01M289.6 311.4h.01M482.5 299.4h.01M234.5 298.7h.01M254.7 302.4h.01M263.2 303.7h.01M267.5 304.3h.01M294.5 307.2h.01M492.7 291.7h.01M512.8 284.3h.01M220.2 290.6h.01M235.0 294.1h.01M242.8 295.6h.01M246.9 296.3h.01M263.6 299.0h.01M281.3 301.2h.01M285.8 301.6h.01M295.0 302.5h.01M323.3 304.2h.01M493.0 286.9h.01M189.8 275.8h.01M192.5 276.9h.01M198.1 279.1h.01M201.1 280.1h.01M204.1 281.2h.01M207.3 282.2h.01M210.5 283.2h.01M224.3 286.9h.01M239.5 290.2h.01M268.6 294.9h.01M277.4 296.0h.01M295.7 297.8h.01M490.1 283.0h.01M183.1 267.8h.01M187.9 270.1h.01M190.5 271.2h.01M193.2 272.3h.01M195.9 273.4h.01M204.8 276.6h.01M214.6 279.5h.01M225.1 282.3h.01M232.5 284.0h.01M240.3 285.6h.01M433.1 289.9h.01M186.3 264.4h.01M196.8 268.8h.01M215.5 274.9h.01M218.9 275.9h.01M226.1 277.7h.01M233.5 279.4h.01M237.4 280.2h.01M241.3 280.9h.01M253.5 283.1h.01M257.6 283.8h.01M270.6 285.6h.01M293.1 288.0h.01M307.1 289.1h.01M429.8 285.6h.01M189.7 260.9h.01M197.8 264.3h.01M246.5 277.1h.01M254.7 278.5h.01M258.9 279.1h.01M263.1 279.8h.01M267.5 280.4h.01M308.4 284.3h.01M327.4 285.3h.01M485.6 269.7h.01M186.0 254.1h.01M196.2 258.6h.01M204.9 261.8h.01M211.2 263.9h.01M217.9 265.8h.01M221.3 266.7h.01M252.0 273.2h.01M256.1 273.9h.01M273.3 276.3h.01M319.5 280.1h.01M423.6 276.7h.01M496.1 261.5h.01M499.0 260.5h.01M184.9 248.4h.01M189.6 250.8h.01M194.7 253.0h.01M222.8 262.2h.01M230.0 263.9h.01M249.5 267.9h.01M270.6 271.1h.01M480.9 261.2h.01M497.0 256.2h.01M499.9 255.1h.01M186.3 244.0h.01M196.2 248.6h.01M204.7 251.8h.01M210.9 253.8h.01M224.4 257.6h.01M295.0 268.9h.01M418.2 267.6h.01M427.1 266.5h.01M431.5 266.0h.01M482.2 255.9h.01M488.8 253.9h.01M185.6 238.4h.01M187.8 239.6h.01M195.1 243.0h.01M206.4 247.3h.01M212.6 249.4h.01M215.9 250.3h.01M245.1 257.3h.01M274.6 261.9h.01M493.1 247.5h.01M499.0 245.4h.01M196.9 238.6h.01M202.4 240.8h.01M217.8 245.9h.01M224.7 247.8h.01M255.4 254.2h.01M259.6 254.9h.01M263.8 255.5h.01M290.3 258.7h.01M299.6 259.5h.01M323.2 261.0h.01M347.2 261.5h.01M418.1 257.9h.01M422.5 257.4h.01M485.0 245.1h.01M488.2 244.1h.01M497.2 240.9h.01M186.9 228.4h.01M193.7 232.0h.01M198.8 234.2h.01M201.5 235.3h.01M216.6 240.5h.01M226.8 243.4h.01M253.7 249.0h.01M270.5 251.6h.01M411.5 253.7h.01M420.5 252.7h.01M473.0 243.4h.01M486.5 239.6h.01M184.8 221.7h.01M191.0 225.3h.01M193.3 226.5h.01M206.4 232.1h.01M218.9 236.2h.01M236.5 240.7h.01M244.1 242.3h.01M252.1 243.8h.01M264.6 245.9h.01M268.9 246.5h.01M309.6 250.6h.01M328.7 251.5h.01M338.3 251.7h.01M414.2 248.6h.01M440.3 245.1h.01M471.4 238.8h.01M484.9 235.0h.01M186.8 217.5h.01M195.4 222.2h.01M205.8 226.7h.01M208.7 227.8h.01M231.7 234.6h.01M235.3 235.5h.01M258.9 240.1h.01M421.5 242.9h.01M425.9 242.3h.01M442.9 239.8h.01M476.9 232.4h.01M489.6 228.4h.01M187.0 212.0h.01M202.7 220.3h.01M234.4 230.3h.01M238.1 231.1h.01M241.8 232.0h.01M261.9 235.7h.01M270.4 237.0h.01M279.1 238.1h.01M325.4 241.7h.01M415.6 238.7h.01M428.8 237.1h.01M433.1 236.5h.01M445.6 234.4h.01M457.4 232.1h.01M461.2 231.3h.01M464.9 230.5h.01M472.1 228.7h.01M494.0 221.6h.01M512.6 212.3h.01M195.4 211.5h.01M200.1 213.8h.01M213.8 219.3h.01M226.6 223.3h.01M230.1 224.2h.01M237.3 226.0h.01M248.7 228.5h.01M252.7 229.2h.01M256.7 230.0h.01M260.8 230.7h.01M269.3 232.0h.01M277.9 233.1h.01M300.6 235.5h.01M319.4 236.7h.01M333.7 237.2h.01M431.9 231.8h.01M448.4 229.0h.01M467.3 224.9h.01M470.8 224.0h.01M487.0 219.0h.01M489.9 218.0h.01M500.6 213.5h.01M505.2 211.2h.01M197.9 207.4h.01M202.7 209.7h.01M207.9 212.0h.01M210.7 213.0h.01M216.5 215.2h.01M240.3 221.8h.01M244.1 222.6h.01M247.9 223.4h.01M268.3 227.0h.01M290.4 229.7h.01M299.5 230.6h.01M404.2 230.2h.01M435.0 226.5h.01M439.2 225.8h.01M455.1 222.8h.01M473.2 218.3h.01M488.8 213.3h.01M494.3 211.1h.01M496.8 209.9h.01M499.3 208.8h.01M501.6 207.6h.01M208.0 206.8h.01M210.7 207.9h.01M213.5 209.0h.01M222.6 212.1h.01M236.2 215.8h.01M243.6 217.6h.01M263.4 221.4h.01M280.6 223.8h.01M303.3 226.1h.01M307.9 226.4h.01M370.3 227.6h.01M412.3 224.6h.01M434.1 221.8h.01M442.4 220.4h.01M446.4 219.6h.01M454.2 218.1h.01M475.5 212.6h.01M478.7 211.6h.01M484.8 209.6h.01M500.4 202.9h.01M201.1 198.2h.01M210.9 202.8h.01M222.6 207.0h.01M236.0 210.8h.01M247.0 213.4h.01M250.9 214.2h.01M311.9 222.0h.01M345.4 223.2h.01M388.6 221.9h.01M393.3 221.6h.01M424.9 218.3h.01M433.4 217.0h.01M449.6 214.1h.01M453.4 213.3h.01M464.4 210.7h.01M471.3 208.9h.01M474.6 207.9h.01M477.8 206.9h.01M486.7 203.7h.01M489.4 202.6h.01M494.5 200.4h.01M496.9 199.2h.01M503.3 195.6h.01M206.3 195.4h.01M208.7 196.6h.01M229.1 204.0h.01M243.1 207.7h.01M246.8 208.5h.01M254.6 210.1h.01M258.5 210.9h.01M262.6 211.6h.01M266.7 212.3h.01M271.0 212.9h.01M297.5 216.1h.01M316.2 217.5h.01M320.9 217.8h.01M388.1 217.2h.01M437.0 211.7h.01M452.8 208.6h.01M456.5 207.7h.01M460.2 206.9h.01M473.8 203.1h.01M488.4 197.8h.01M491.0 196.7h.01M493.5 195.5h.01M495.8 194.4h.01M498.0 193.2h.01M209.4 191.5h.01M220.1 196.0h.01M243.1 202.8h.01M246.8 203.6h.01M254.5 205.3h.01M262.5 206.8h.01M266.6 207.5h.01M301.8 211.8h.01M311.1 212.5h.01M334.9 213.6h.01M349.4 213.8h.01M373.5 213.3h.01M378.3 213.1h.01M387.7 212.6h.01M410.7 210.6h.01M436.5 206.9h.01M440.6 206.2h.01M463.1 201.2h.01M476.2 197.3h.01M487.5 192.9h.01M490.0 191.8h.01M496.8 188.3h.01M207.9 185.4h.01M210.2 186.6h.01M220.6 191.0h.01M297.1 206.7h.01M301.7 207.1h.01M306.3 207.5h.01M311.0 207.8h.01M334.8 209.0h.01M339.6 209.1h.01M349.3 209.2h.01M354.1 209.1h.01M428.0 203.6h.01M469.3 194.5h.01M478.5 191.4h.01M230.3 189.3h.01M236.8 191.3h.01M306.4 202.9h.01M330.0 204.2h.01M354.1 204.5h.01M363.8 204.4h.01M396.9 202.6h.01M419.3 200.1h.01M427.9 198.9h.01M444.1 196.0h.01M451.6 194.3h.01M458.8 192.5h.01M465.6 190.6h.01M471.9 188.6h.01M483.2 184.3h.01M485.8 183.2h.01M490.4 180.8h.01M311.3 198.6h.01M392.5 198.3h.01M423.7 194.8h.01M427.9 194.2h.01M436.1 192.8h.01M465.3 185.8h.01M471.5 183.8h.01M474.4 182.7h.01M482.5 179.4h.01M487.2 177.1h.01M491.4 174.7h.01M218.2 174.4h.01M288.9 191.9h.01M302.4 193.4h.01M402.0 192.9h.01M419.7 190.8h.01M424.0 190.2h.01M436.3 188.1h.01M451.4 184.8h.01M465.0 180.9h.01M468.1 179.9h.01M473.9 177.8h.01M268.3 184.2h.01M272.4 185.0h.01M312.2 189.6h.01M316.9 190.0h.01M331.2 190.7h.01M350.5 191.0h.01M393.4 189.2h.01M415.8 186.8h.01M447.9 180.9h.01M455.0 179.0h.01M461.6 177.1h.01M476.1 171.8h.01M483.2 168.3h.01M223.4 166.3h.01M231.2 169.6h.01M246.7 174.7h.01M285.8 182.5h.01M332.0 186.2h.01M336.8 186.4h.01M384.7 185.4h.01M444.5 177.0h.01M448.1 176.1h.01M470.3 169.1h.01M480.1 164.5h.01M224.9 161.8h.01M258.5 173.0h.01M295.6 179.2h.01M328.1 181.7h.01M390.3 180.6h.01M394.9 180.2h.01M425.4 176.2h.01M458.3 168.4h.01M464.3 166.4h.01M474.8 161.9h.01M229.0 158.5h.01M236.8 161.8h.01M245.9 165.0h.01M256.1 167.8h.01M267.3 170.3h.01M279.4 172.5h.01M283.6 173.2h.01M319.7 176.9h.01M329.2 177.4h.01M348.4 177.8h.01M358.1 177.8h.01M382.0 176.8h.01M391.3 176.1h.01M417.9 173.0h.01M426.2 171.6h.01M430.2 170.8h.01M434.1 170.1h.01M437.9 169.2h.01M445.2 167.5h.01M448.6 166.6h.01M466.8 160.4h.01M469.4 159.2h.01M471.8 158.1h.01M257.4 163.5h.01M261.0 164.4h.01M272.5 166.9h.01M284.8 169.0h.01M320.9 172.7h.01M349.7 173.6h.01M354.5 173.5h.01M364.1 173.4h.01M373.7 173.0h.01M378.5 172.7h.01M387.8 172.1h.01M401.5 170.8h.01M410.3 169.7h.01M414.6 169.1h.01M427.0 167.0h.01M430.9 166.2h.01M449.0 161.8h.01M452.2 160.8h.01M468.9 154.3h.01M471.2 153.1h.01M286.2 164.8h.01M290.4 165.5h.01M294.8 166.0h.01M308.3 167.5h.01M312.9 167.9h.01M317.6 168.2h.01M355.9 169.3h.01M384.5 168.1h.01M407.1 165.8h.01M419.9 163.9h.01M427.9 162.4h.01M431.7 161.6h.01M439.1 159.9h.01M449.3 157.0h.01M458.3 153.9h.01M461.0 152.8h.01M466.0 150.5h.01M242.0 149.1h.01M275.4 158.7h.01M300.7 162.5h.01M305.2 163.0h.01M314.4 163.8h.01M347.8 165.2h.01M421.0 159.3h.01M424.9 158.6h.01M439.8 155.2h.01M449.6 152.2h.01M458.2 149.0h.01M465.4 145.6h.01M467.5 144.4h.01M255.6 149.3h.01M273.2 153.9h.01M285.1 156.1h.01M289.3 156.8h.01M316.1 159.8h.01M354.3 161.1h.01M396.7 158.6h.01M405.5 157.5h.01M418.1 155.6h.01M422.1 154.8h.01M452.7 146.4h.01M458.0 144.1h.01M464.6 140.6h.01M246.2 141.1h.01M260.8 146.4h.01M264.1 147.3h.01M275.0 150.0h.01M308.7 155.1h.01M351.4 157.1h.01M384.7 155.7h.01M419.4 151.1h.01M427.1 149.5h.01M434.4 147.7h.01M444.2 144.8h.01M447.2 143.7h.01M450.0 142.7h.01M452.7 141.6h.01M266.1 143.5h.01M269.6 144.4h.01M284.7 147.7h.01M288.8 148.4h.01M293.0 149.1h.01M306.1 150.8h.01M319.9 152.1h.01M329.3 152.6h.01M334.1 152.8h.01M338.9 153.0h.01M343.7 153.1h.01M348.5 153.1h.01M358.2 153.1h.01M363.0 152.9h.01M367.8 152.8h.01M372.6 152.5h.01M386.6 151.5h.01M395.6 150.6h.01M435.2 143.1h.01M438.5 142.1h.01M444.6 140.1h.01M450.0 137.9h.01M248.5 132.2h.01M253.3 134.5h.01M271.7 140.7h.01M282.8 143.2h.01M295.0 145.4h.01M308.2 147.1h.01M321.9 148.3h.01M350.7 149.3h.01M355.5 149.2h.01M369.9 148.8h.01M388.6 147.4h.01M414.3 143.8h.01M422.1 142.2h.01M425.7 141.3h.01M444.8 135.3h.01M447.4 134.2h.01M258.3 131.9h.01M305.9 142.9h.01M324.2 144.6h.01M338.4 145.3h.01M343.3 145.4h.01M357.8 145.4h.01M376.8 144.5h.01M381.5 144.2h.01M390.6 143.3h.01M395.1 142.8h.01M399.4 142.2h.01M433.5 134.9h.01M260.8 128.3h.01M279.7 134.4h.01M283.4 135.2h.01M295.2 137.5h.01M299.4 138.2h.01M308.1 139.3h.01M340.8 141.6h.01M350.5 141.7h.01M360.1 141.6h.01M364.9 141.4h.01M388.3 139.8h.01M392.7 139.2h.01M405.6 137.4h.01M417.4 135.1h.01M421.0 134.2h.01M424.6 133.3h.01M427.9 132.3h.01M431.1 131.3h.01M446.6 124.6h.01M282.0 130.9h.01M285.7 131.8h.01M306.1 135.3h.01M310.6 135.9h.01M315.1 136.4h.01M348.2 138.1h.01M357.8 138.0h.01M376.9 137.1h.01M394.9 135.2h.01M403.4 133.9h.01M407.4 133.2h.01M434.6 125.7h.01M277.6 125.7h.01M288.2 128.5h.01M300.1 130.7h.01M322.2 133.4h.01M326.9 133.7h.01M350.8 134.5h.01M355.6 134.5h.01M383.9 132.8h.01M392.8 131.8h.01M405.3 129.8h.01M416.7 127.3h.01M280.3 122.5h.01M311.2 128.7h.01M315.7 129.2h.01M414.6 123.9h.01M286.2 120.3h.01M293.4 122.1h.01M297.2 122.9h.01M305.3 124.3h.01M314.0 125.5h.01M318.4 126.0h.01M323.0 126.5h.01M356.4 127.5h.01M384.5 125.7h.01M397.4 123.9h.01M405.3 122.3h.01M321.3 122.9h.01M340.1 124.1h.01M373.6 123.4h.01M387.1 122.0h.01M391.4 121.3h.01M410.6 117.3h.01M425.0 112.0h.01M295.3 115.2h.01M352.8 121.1h.01M381.0 119.4h.01M397.8 116.8h.01M401.6 116.0h.01M408.7 114.1h.01M414.9 112.1h.01M420.2 109.9h.01M301.8 113.2h.01M309.7 114.8h.01M313.9 115.5h.01M318.3 116.0h.01M341.5 117.8h.01M365.5 117.5h.01M383.7 115.8h.01M392.1 114.5h.01M403.4 112.0h.01M409.9 110.0h.01M412.8 108.9h.01M304.8 110.5h.01M317.0 112.7h.01M330.4 114.2h.01M354.3 114.9h.01M368.6 114.2h.01M390.5 111.5h.01M394.4 110.7h.01M398.1 109.8h.01M401.6 108.9h.01M410.6 105.8h.01M315.8 109.4h.01M320.1 110.0h.01M324.5 110.6h.01M371.8 111.0h.01M384.9 109.3h.01M389.0 108.6h.01M396.4 106.9h.01M374.9 107.7h.01M391.2 104.9h.01M377.9 104.4h.01M386.0 103.0h.01M388.1 99.4h.01"/><path stroke-width="0.8" d="M495.2 382.5h.01M501.0 378.8h.01M502.6 377.6h.01M504.1 376.3h.01M502.3 375.8h.01M504.0 374.6h.01M505.6 373.3h.01M510.0 367.6h.01M508.5 366.9h.01M510.1 365.6h.01M511.6 364.4h.01M506.3 365.9h.01M513.1 360.9h.01M514.5 359.7h.01M515.8 358.4h.01M514.6 357.3h.01M516.1 356.1h.01M517.4 354.8h.01M517.6 352.3h.01M518.9 351.1h.01M514.3 352.2h.01M517.6 349.7h.01M519.1 348.5h.01M520.5 347.2h.01M520.6 344.4h.01M522.1 340.3h.01M520.5 338.5h.01M523.6 336.0h.01M525.0 334.7h.01M527.4 332.1h.01M528.4 330.8h.01M528.8 327.7h.01M529.8 326.3h.01M525.1 328.2h.01M526.6 326.9h.01M529.1 324.4h.01M530.3 323.1h.01M531.2 321.8h.01M532.1 320.4h.01M529.4 320.9h.01M532.6 317.0h.01M533.4 315.7h.01M533.0 313.5h.01M489.3 138.9h.01M486.0 136.4h.01M465.2 113.5h.01M461.6 111.1h.01M457.8 108.7h.01M454.0 106.4h.01M452.9 105.1h.01M446.8 103.1h.01M443.4 99.2h.01M257.8 100.2h.01M257.0 101.5h.01M441.7 99.5h.01M440.5 98.3h.01M439.1 97.0h.01M263.0 96.9h.01M261.2 99.5h.01M260.6 100.9h.01M439.5 101.3h.01M437.4 97.4h.01M436.2 96.1h.01M434.7 94.8h.01M266.1 96.4h.01M433.0 95.2h.01M431.7 93.9h.01M430.3 95.8h.01M429.5 94.4h.01M427.1 91.9h.01M425.5 90.6h.01M274.6 93.0h.01M425.8 93.7h.01M424.9 92.4h.01M422.3 89.9h.01M420.6 88.6h.01M421.2 91.8h.01M417.4 87.9h.01M415.5 86.7h.01M413.4 85.5h.01M284.3 88.8h.01M283.3 90.1h.01M417.2 91.2h.01M415.4 88.6h.01M410.3 84.8h.01M293.2 86.3h.01M297.7 85.3h.01M306.7 83.5h.01"/><path stroke-width="0.6" d="M505.5 375.0h.01M507.1 372.0h.01M508.4 370.8h.01M508.6 368.9h.01M511.3 366.4h.01M512.9 363.1h.01M514.1 361.8h.01M515.2 360.5h.01M516.9 357.1h.01M517.9 355.8h.01M518.5 353.5h.01M519.6 352.2h.01M520.1 349.8h.01M521.2 348.5h.01M522.1 347.2h.01M521.7 345.9h.01M522.8 344.6h.01M524.4 340.6h.01M525.4 339.3h.01M526.2 338.0h.01M525.9 336.4h.01M526.9 335.1h.01M527.8 333.8h.01M529.3 329.5h.01M530.7 325.0h.01M460.4 109.8h.01M456.7 107.4h.01M455.4 106.2h.01M451.5 103.8h.01M448.9 102.8h.01M447.5 101.5h.01M444.8 100.5h.01M258.9 98.9h.01M437.5 95.7h.01M433.0 93.6h.01M431.1 92.3h.01M430.2 92.7h.01M428.4 91.4h.01M423.6 89.4h.01M418.6 87.4h.01M410.9 84.3h.01M412.3 86.0h.01M407.9 83.7h.01"/><path stroke-width="0.4" d="M509.6 369.5h.01M510.7 368.2h.01M512.4 365.1h.01M513.4 363.8h.01M516.1 359.2h.01M520.5 350.9h.01M523.0 345.9h.01M523.8 343.3h.01M524.6 342.0h.01M527.0 336.7h.01M528.5 332.5h.01M530.0 328.2h.01M530.7 326.9h.01M531.5 323.7h.01M532.1 322.4h.01M532.8 319.1h.01M435.6 94.5h.01M433.5 93.3h.01M428.9 91.1h.01M426.3 90.2h.01M424.1 89.1h.01M421.4 88.2h.01M419.0 87.0h.01M416.3 86.2h.01M413.7 85.1h.01M408.2 83.2h.01"/><path stroke-width="2.2" d="M283.1 390.2h.01M279.6 386.2h.01M288.5 387.2h.01M276.2 382.1h.01M268.8 377.4h.01M281.9 379.1h.01M279.0 375.0h.01M287.9 375.9h.01M267.5 369.6h.01M317.6 374.3h.01M322.4 374.5h.01M327.2 374.7h.01M319.6 370.4h.01M254.3 359.6h.01M262.6 361.0h.01M266.9 361.6h.01M321.9 366.5h.01M240.2 353.0h.01M264.8 357.2h.01M286.9 359.9h.01M291.4 360.3h.01M305.4 361.4h.01M238.4 348.5h.01M262.8 352.8h.01M280.3 355.0h.01M294.0 356.4h.01M303.3 357.1h.01M248.6 346.3h.01M252.7 347.0h.01M261.1 348.3h.01M265.4 348.9h.01M274.1 350.1h.01M278.5 350.6h.01M276.9 346.1h.01M299.8 348.3h.01M237.9 335.7h.01M258.2 339.3h.01M266.8 340.5h.01M284.5 342.6h.01M289.1 343.1h.01M235.9 326.5h.01M239.8 327.3h.01M282.3 333.6h.01M286.9 334.0h.01M239.1 322.7h.01M255.4 325.6h.01M263.9 326.8h.01M272.6 328.0h.01M277.1 328.5h.01M254.9 321.0h.01M272.1 323.4h.01M281.0 324.4h.01M285.5 324.9h.01M294.7 325.7h.01M242.2 314.2h.01M246.3 314.9h.01M223.1 305.5h.01M234.3 308.0h.01M250.2 311.0h.01M262.8 313.0h.01M267.2 313.6h.01M234.3 303.4h.01M238.2 304.1h.01M242.1 304.9h.01M254.4 307.0h.01M276.0 310.0h.01M280.5 310.5h.01M298.9 312.2h.01M219.8 295.3h.01M227.0 297.0h.01M246.4 301.0h.01M250.5 301.7h.01M280.8 305.8h.01M303.8 307.9h.01M318.0 308.7h.01M216.7 289.7h.01M267.9 299.6h.01M272.3 300.2h.01M290.4 302.1h.01M304.3 303.2h.01M483.0 289.8h.01M213.8 284.1h.01M255.8 293.1h.01M260.0 293.7h.01M281.9 296.5h.01M286.5 297.0h.01M319.2 299.3h.01M324.0 299.5h.01M221.5 281.4h.01M244.3 286.3h.01M278.3 291.3h.01M310.6 294.1h.01M437.4 289.3h.01M222.5 276.8h.01M245.3 281.7h.01M275.0 286.1h.01M279.4 286.7h.01M283.9 287.1h.01M326.1 290.0h.01M330.9 290.2h.01M206.8 267.4h.01M230.9 273.9h.01M234.7 274.8h.01M242.5 276.3h.01M250.5 277.8h.01M276.3 281.5h.01M285.2 282.5h.01M299.0 283.7h.01M303.7 284.0h.01M313.1 284.6h.01M317.9 284.9h.01M337.1 285.5h.01M422.2 281.7h.01M426.6 281.1h.01M224.9 267.6h.01M232.2 269.3h.01M236.0 270.2h.01M239.9 271.0h.01M260.3 274.5h.01M264.6 275.1h.01M314.7 279.9h.01M329.0 280.5h.01M483.2 265.5h.01M245.4 267.1h.01M257.7 269.3h.01M279.4 272.2h.01M307.0 274.6h.01M425.3 271.6h.01M490.8 258.3h.01M220.9 256.7h.01M235.5 260.2h.01M259.6 264.7h.01M263.8 265.3h.01M268.1 265.9h.01M272.5 266.5h.01M229.9 254.0h.01M233.6 254.9h.01M241.2 256.5h.01M261.6 260.1h.01M265.8 260.7h.01M292.6 263.8h.01M297.2 264.2h.01M306.5 264.9h.01M325.5 265.9h.01M420.3 262.5h.01M424.7 262.0h.01M473.2 253.3h.01M476.7 252.4h.01M221.2 246.9h.01M231.9 249.6h.01M247.3 252.8h.01M268.1 256.2h.01M272.4 256.7h.01M304.2 259.9h.01M318.4 260.7h.01M337.6 261.4h.01M409.0 258.8h.01M431.3 256.2h.01M478.3 247.0h.01M230.4 244.2h.01M241.7 246.8h.01M245.6 247.5h.01M262.0 250.4h.01M266.2 251.0h.01M279.3 252.7h.01M288.3 253.7h.01M321.0 256.0h.01M325.8 256.2h.01M330.6 256.4h.01M424.9 252.2h.01M465.8 245.1h.01M489.6 238.5h.01M225.6 238.0h.01M277.6 247.6h.01M282.0 248.2h.01M291.1 249.1h.01M295.7 249.5h.01M300.3 249.9h.01M314.4 250.9h.01M333.5 251.6h.01M352.8 251.8h.01M357.6 251.8h.01M423.1 247.6h.01M474.9 237.9h.01M478.3 237.0h.01M214.8 229.8h.01M228.1 233.7h.01M239.1 236.3h.01M242.9 237.1h.01M267.4 241.4h.01M271.7 242.0h.01M312.7 245.9h.01M317.4 246.2h.01M336.6 246.9h.01M341.4 247.0h.01M398.8 245.1h.01M458.8 236.8h.01M462.6 236.0h.01M466.3 235.1h.01M469.9 234.2h.01M480.2 231.4h.01M249.6 233.6h.01M253.6 234.3h.01M292.6 239.6h.01M330.2 241.9h.01M354.4 242.2h.01M397.3 240.4h.01M441.5 235.1h.01M273.6 232.6h.01M309.9 236.1h.01M314.6 236.4h.01M338.6 237.3h.01M357.9 237.4h.01M400.6 235.4h.01M405.2 234.9h.01M414.3 234.0h.01M436.1 231.1h.01M456.2 227.5h.01M460.0 226.6h.01M474.3 223.0h.01M229.6 219.1h.01M251.9 224.2h.01M277.0 228.2h.01M313.5 231.6h.01M361.6 232.5h.01M366.4 232.4h.01M371.2 232.3h.01M390.2 231.3h.01M408.7 229.8h.01M417.7 228.8h.01M426.5 227.7h.01M458.9 221.9h.01M466.2 220.2h.01M469.7 219.3h.01M232.7 214.9h.01M247.4 218.4h.01M251.3 219.2h.01M276.2 223.3h.01M317.4 227.0h.01M322.1 227.3h.01M355.8 227.9h.01M365.5 227.7h.01M394.0 226.3h.01M398.6 225.9h.01M407.8 225.1h.01M416.8 224.1h.01M421.2 223.6h.01M429.9 222.4h.01M438.3 221.1h.01M458.0 217.2h.01M461.7 216.4h.01M232.5 209.9h.01M239.6 211.7h.01M254.8 215.0h.01M262.9 216.4h.01M271.3 217.8h.01M275.6 218.4h.01M280.0 218.9h.01M284.4 219.5h.01M298.0 220.9h.01M307.3 221.6h.01M316.7 222.2h.01M331.0 222.9h.01M340.6 223.1h.01M350.3 223.2h.01M364.8 223.0h.01M369.6 222.9h.01M379.1 222.5h.01M420.5 218.9h.01M429.2 217.7h.01M239.5 206.8h.01M250.6 209.3h.01M275.2 213.5h.01M279.6 214.1h.01M284.0 214.7h.01M302.1 216.5h.01M344.9 218.4h.01M364.2 218.3h.01M369.0 218.2h.01M373.8 218.0h.01M397.4 216.6h.01M402.0 216.2h.01M411.1 215.2h.01M415.6 214.7h.01M428.6 213.0h.01M445.0 210.2h.01M448.9 209.4h.01M467.2 205.0h.01M236.0 201.0h.01M258.4 206.0h.01M270.8 208.1h.01M363.9 213.6h.01M368.7 213.5h.01M397.1 211.9h.01M401.7 211.5h.01M415.2 210.0h.01M419.6 209.5h.01M428.2 208.3h.01M459.6 202.1h.01M466.6 200.2h.01M315.7 208.1h.01M320.4 208.4h.01M344.4 209.1h.01M382.9 208.2h.01M387.6 207.9h.01M415.0 205.4h.01M419.4 204.8h.01M432.2 202.9h.01M436.3 202.2h.01M440.3 201.5h.01M448.1 199.9h.01M451.9 199.1h.01M455.6 198.2h.01M459.2 197.3h.01M462.6 196.4h.01M339.6 204.5h.01M344.5 204.5h.01M359.0 204.5h.01M373.4 204.1h.01M378.1 203.9h.01M387.6 203.3h.01M410.5 201.2h.01M423.6 199.5h.01M432.1 198.2h.01M436.1 197.5h.01M447.9 195.1h.01M240.7 187.5h.01M339.9 199.9h.01M344.7 200.0h.01M378.4 199.3h.01M387.8 198.7h.01M397.1 198.0h.01M447.8 190.4h.01M451.5 189.5h.01M455.1 188.6h.01M462.0 186.8h.01M468.4 184.8h.01M284.5 191.4h.01M307.0 193.8h.01M311.7 194.1h.01M316.4 194.4h.01M321.1 194.7h.01M330.6 195.1h.01M359.6 195.4h.01M374.0 194.9h.01M383.5 194.4h.01M411.0 191.9h.01M428.2 189.5h.01M432.3 188.8h.01M440.2 187.3h.01M455.0 183.8h.01M289.5 187.4h.01M326.4 190.5h.01M374.6 190.4h.01M384.0 189.9h.01M398.0 188.8h.01M428.5 184.8h.01M440.4 182.5h.01M444.2 181.7h.01M273.2 180.5h.01M303.7 184.5h.01M317.7 185.6h.01M327.2 186.1h.01M360.9 186.4h.01M398.6 184.3h.01M403.2 183.8h.01M412.0 182.7h.01M416.4 182.1h.01M420.6 181.5h.01M428.9 180.2h.01M318.6 181.2h.01M361.8 182.0h.01M366.6 181.9h.01M380.9 181.2h.01M412.8 178.2h.01M417.1 177.6h.01M433.5 174.7h.01M441.1 173.1h.01M334.0 177.6h.01M362.9 177.7h.01M367.7 177.5h.01M377.2 177.1h.01M400.4 175.2h.01M404.9 174.7h.01M409.3 174.2h.01M422.1 172.3h.01M268.5 166.1h.01M276.5 167.6h.01M280.6 168.3h.01M289.1 169.6h.01M293.4 170.2h.01M325.6 173.0h.01M330.4 173.2h.01M359.3 173.5h.01M392.4 171.7h.01M406.0 170.2h.01M262.5 160.3h.01M277.9 163.5h.01M331.8 169.0h.01M351.1 169.4h.01M370.3 168.9h.01M375.1 168.7h.01M389.1 167.7h.01M415.7 164.6h.01M423.9 163.1h.01M267.7 157.0h.01M279.4 159.4h.01M283.5 160.1h.01M287.7 160.8h.01M296.3 162.0h.01M319.1 164.2h.01M328.6 164.7h.01M367.1 164.9h.01M371.9 164.7h.01M386.0 163.8h.01M390.6 163.4h.01M395.2 163.0h.01M408.4 161.3h.01M412.7 160.7h.01M428.8 157.8h.01M443.2 154.2h.01M269.4 153.0h.01M277.1 154.7h.01M293.6 157.4h.01M302.4 158.5h.01M306.9 159.0h.01M320.8 160.2h.01M325.5 160.4h.01M330.3 160.7h.01M344.7 161.1h.01M387.6 159.5h.01M401.1 158.1h.01M278.9 150.8h.01M304.2 154.6h.01M313.3 155.5h.01M327.3 156.5h.01M341.7 157.0h.01M346.5 157.1h.01M356.2 157.0h.01M375.3 156.4h.01M380.0 156.1h.01M276.9 146.1h.01M297.3 149.7h.01M310.6 151.3h.01M324.6 152.4h.01M353.4 153.1h.01M377.3 152.3h.01M382.0 151.9h.01M391.1 151.1h.01M400.1 150.1h.01M404.4 149.5h.01M303.7 146.6h.01M312.7 147.5h.01M345.8 149.2h.01M360.3 149.1h.01M365.1 149.0h.01M393.1 146.9h.01M397.5 146.4h.01M314.9 143.9h.01M367.4 145.1h.01M372.1 144.8h.01M386.1 143.8h.01M411.9 140.2h.01M312.6 139.8h.01M317.2 140.3h.01M326.5 141.0h.01M345.7 141.7h.01M374.4 140.9h.01M383.7 140.2h.01M324.3 137.2h.01M372.2 137.4h.01M399.2 134.6h.01M360.5 134.3h.01M374.7 133.6h.01M379.4 133.3h.01M377.3 129.9h.01M381.9 129.5h.01M351.6 127.6h.01M366.0 127.2h.01M370.7 126.9h.01M335.3 123.9h.01M349.7 124.3h.01M354.5 124.3h.01"/><path stroke-width="2.4" d="M282.4 359.4h.01M287.6 351.6h.01M280.0 342.2h.01M293.7 343.5h.01M298.3 343.9h.01M278.8 337.6h.01M292.5 339.0h.01M297.1 339.4h.01M301.7 339.7h.01M264.7 331.4h.01M300.7 335.2h.01M268.2 327.4h.01M290.7 329.9h.01M250.7 320.3h.01M259.1 321.6h.01M258.7 317.0h.01M263.0 317.6h.01M289.7 320.7h.01M271.6 314.1h.01M303.5 317.2h.01M303.5 312.5h.01M242.4 300.3h.01M285.3 306.3h.01M309.0 303.5h.01M318.5 304.0h.01M247.5 291.7h.01M251.6 292.4h.01M264.3 294.3h.01M291.1 297.4h.01M309.7 298.8h.01M314.4 299.0h.01M256.6 288.4h.01M260.8 289.1h.01M265.1 289.7h.01M269.5 290.3h.01M282.8 291.8h.01M292.0 292.7h.01M296.6 293.1h.01M329.7 294.9h.01M266.2 285.0h.01M297.7 288.4h.01M271.8 280.9h.01M294.4 283.3h.01M332.3 285.4h.01M268.9 275.7h.01M282.2 277.3h.01M291.3 278.2h.01M295.9 278.6h.01M324.2 280.3h.01M338.7 280.7h.01M253.6 268.6h.01M262.0 269.9h.01M275.0 271.7h.01M283.9 272.7h.01M293.1 273.5h.01M302.3 274.3h.01M311.8 274.9h.01M420.8 272.1h.01M243.2 261.8h.01M247.2 262.6h.01M255.4 264.0h.01M276.9 267.0h.01M285.9 268.0h.01M290.4 268.5h.01M323.3 270.6h.01M422.7 267.1h.01M249.2 258.0h.01M253.2 258.8h.01M257.4 259.4h.01M288.0 263.4h.01M301.8 264.6h.01M330.3 266.0h.01M335.1 266.2h.01M281.3 257.8h.01M285.8 258.3h.01M328.0 261.1h.01M426.9 256.8h.01M234.1 245.1h.01M249.6 248.3h.01M283.8 253.2h.01M297.5 254.5h.01M335.4 256.5h.01M340.3 256.6h.01M345.1 256.7h.01M349.9 256.7h.01M359.6 256.6h.01M416.0 253.2h.01M248.1 243.1h.01M273.2 247.1h.01M323.9 251.3h.01M362.5 251.7h.01M409.7 249.0h.01M427.5 247.0h.01M467.8 239.7h.01M263.1 240.8h.01M280.5 243.1h.01M289.5 244.1h.01M294.0 244.5h.01M327.0 246.6h.01M351.1 247.0h.01M360.7 246.9h.01M365.5 246.8h.01M408.0 244.3h.01M412.5 243.9h.01M417.0 243.4h.01M434.5 241.1h.01M438.7 240.5h.01M447.0 239.1h.01M257.7 235.0h.01M274.7 237.6h.01M335.1 242.0h.01M344.7 242.2h.01M359.2 242.2h.01M364.0 242.1h.01M401.9 240.1h.01M241.0 226.9h.01M244.8 227.7h.01M265.0 231.3h.01M282.4 233.7h.01M291.4 234.6h.01M324.1 236.9h.01M328.9 237.1h.01M391.3 236.1h.01M418.8 233.5h.01M440.3 230.5h.01M444.4 229.8h.01M452.3 228.3h.01M255.9 224.9h.01M260.0 225.6h.01M264.1 226.3h.01M272.6 227.6h.01M285.8 229.2h.01M304.1 230.9h.01M318.3 231.8h.01M323.0 232.1h.01M376.0 232.1h.01M380.8 231.9h.01M385.5 231.6h.01M413.2 229.3h.01M443.3 225.1h.01M289.5 224.8h.01M312.6 226.8h.01M346.2 227.9h.01M351.0 227.9h.01M360.7 227.8h.01M384.6 226.9h.01M389.3 226.6h.01M403.3 225.5h.01M450.3 218.9h.01M258.8 215.7h.01M267.1 217.1h.01M321.4 222.5h.01M326.2 222.7h.01M383.9 222.2h.01M402.5 220.8h.01M407.1 220.4h.01M411.6 219.9h.01M416.1 219.4h.01M288.4 215.2h.01M306.8 216.9h.01M325.7 218.0h.01M330.5 218.1h.01M335.3 218.3h.01M349.7 218.5h.01M378.6 217.8h.01M383.4 217.5h.01M392.8 216.9h.01M406.6 215.7h.01M424.3 213.6h.01M432.8 212.3h.01M330.1 213.5h.01M383.0 212.9h.01M406.2 211.0h.01M325.2 208.6h.01M373.3 208.7h.01M392.3 207.6h.01M396.9 207.2h.01M406.1 206.4h.01M410.6 205.9h.01M301.7 202.5h.01M325.2 204.0h.01M382.9 203.6h.01M392.3 203.0h.01M306.6 198.3h.01M316.0 198.9h.01M325.5 199.4h.01M349.5 200.0h.01M359.2 199.9h.01M368.8 199.7h.01M415.1 196.0h.01M419.5 195.4h.01M293.3 192.4h.01M349.9 195.5h.01M354.8 195.4h.01M388.2 194.1h.01M392.8 193.8h.01M397.4 193.4h.01M406.5 192.5h.01M293.9 188.0h.01M298.4 188.4h.01M321.7 190.2h.01M355.3 191.0h.01M369.8 190.6h.01M281.5 181.8h.01M294.7 183.5h.01M299.2 184.0h.01M308.3 184.9h.01M351.2 186.6h.01M370.5 186.2h.01M375.3 185.9h.01M380.0 185.7h.01M389.4 185.1h.01M274.1 176.1h.01M300.1 179.7h.01M332.9 181.9h.01M352.2 182.2h.01M357.0 182.1h.01M371.4 181.7h.01M385.6 180.9h.01M399.5 179.7h.01M404.0 179.2h.01M353.3 177.8h.01M386.7 176.5h.01M395.9 175.7h.01M335.2 173.3h.01M344.8 173.5h.01M368.9 173.2h.01M397.0 171.3h.01M299.2 166.6h.01M322.3 168.5h.01M393.7 167.3h.01M333.3 164.9h.01M362.3 165.0h.01M376.6 164.4h.01M311.5 159.4h.01M378.3 160.2h.01M336.9 156.9h.01"/><path stroke-width="2.6" d="M308.3 322.1h.01M298.8 316.8h.01M294.2 311.8h.01M308.2 312.8h.01M313.0 313.1h.01M289.9 306.7h.01M305.0 298.5h.01M301.2 293.4h.01M321.3 289.8h.01M322.7 285.1h.01M304.3 269.6h.01M316.0 265.5h.01M320.7 265.7h.01M411.2 263.4h.01M348.0 251.8h.01M346.2 247.0h.01M301.8 240.4h.01M349.5 242.2h.01M411.1 239.2h.01M353.0 237.4h.01M302.6 221.3h.01M397.9 221.2h.01M325.3 213.3h.01M344.6 213.8h.01"/></g>
+<circle cx="350" cy="265" r="194" fill="url(#earthDark)"/>
+<g transform="rotate(-21 350 265)">
+<path d="M41 265a309 94 0 0 0 618 0" stroke="#409aff" stroke-width="7" filter="url(#earthBlur)" opacity=".58"/>
+<path d="M41 265a309 94 0 0 0 618 0" stroke="url(#earthTrack)" stroke-width="1.8"/>
+<g transform="translate(621 310) rotate(-29) scale(.68)">
+<path d="M-55-37L77 0-51 42-24 4Z" fill="#4b76b8" filter="url(#earthBlur)" opacity=".48"/>
+<path d="M-55-37L77 0-24 4Z" fill="url(#earthPaper)"/>
+<path d="M-24 4L77 0-13 14-27 32Z" fill="#6884ae"/>
+<path d="M-27 32L-13 10 77 0Z" fill="#314b74"/>
+<path d="M-13 10L77 0-51 42Z" fill="url(#earthPaper)"/>
+<path d="M-55-37L77 0-13 10" stroke="white" stroke-width="1"/>
+</g>
+</g></svg></div>
+</article>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="bound bio reveal">
+<div class="monogram" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+<defs>
+<path id="monogramK" d="M85 64Q85 51 98 51H159Q172 51 172 64V212L307 62Q317 51 330 51H411Q426 51 416 64L273 220 423 418Q433 432 415 432H330Q317 432 308 420L210 282 172 322V419Q172 432 159 432H98Q85 432 85 419Z"/>
+<clipPath id="monogramClip"><use xlink:href="#monogramK"/></clipPath>
+<linearGradient id="monogramGlass" x1="0" x2=".92" y1="0" y2="1">
+<stop stop-color="#eaffff"/><stop offset=".09" stop-color="#98dbff"/><stop offset=".24" stop-color="#459cff"/><stop offset=".43" stop-color="#3045f4"/><stop offset=".55" stop-color="#2730e1"/><stop offset=".72" stop-color="#7475ff"/><stop offset=".9" stop-color="#6937ed"/><stop offset="1" stop-color="#d8c8ff"/>
+</linearGradient>
+<linearGradient id="monogramDepth" x1=".1" y1="0" x2=".65" y2="1">
+<stop stop-color="#b9edff"/><stop offset=".09" stop-color="#3e95fd"/><stop offset=".16" stop-color="#175dee"/><stop offset=".28" stop-color="#94ebff"/><stop offset=".36" stop-color="#3c55e3"/><stop offset=".51" stop-color="#1523bd"/><stop offset=".6" stop-color="#7a62ff"/><stop offset=".74" stop-color="#c1cfff"/><stop offset=".83" stop-color="#3037c9"/><stop offset=".96" stop-color="#4822c5"/><stop offset="1" stop-color="#9476fc"/>
+</linearGradient>
+<linearGradient id="monogramEdge" x1="0" x2=".45" y2="1">
+<stop stop-color="#93cbfb"/><stop offset=".06" stop-color="#fff"/><stop offset=".18" stop-color="#a1eeff"/><stop offset=".31" stop-color="#3565fd"/><stop offset=".4" stop-color="#abe3ff"/><stop offset=".53" stop-color="white"/><stop offset=".61" stop-color="#5262fe"/><stop offset=".78" stop-color="#bbbcff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#582ef1"/>
+</linearGradient>
+<linearGradient id="monogramStem">
+<stop stop-color="#fff" stop-opacity=".9"/><stop offset=".04" stop-color="#b1f4ff" stop-opacity=".76"/><stop offset=".1" stop-color="#3247fc" stop-opacity=".1"/><stop offset=".32" stop-color="#142be0" stop-opacity=".02"/><stop offset=".79" stop-color="white" stop-opacity=".22"/><stop offset=".93" stop-color="white" stop-opacity=".48"/><stop offset="1" stop-color="#7bd3ff" stop-opacity=".15"/>
+</linearGradient>
+<linearGradient id="monogramCut" x1=".17" x2=".81" y1=".15" y2=".78">
+<stop stop-color="#76e5ff"/><stop offset=".39" stop-color="#3249f6"/><stop offset=".68" stop-color="#1927b1"/><stop offset=".86" stop-color="#7755ff"/><stop offset="1" stop-color="#e3c5ff"/>
+</linearGradient>
+<linearGradient id="monogramRefract" x1=".1" x2=".93" y1=".8" y2=".28">
+<stop stop-color="#fff" stop-opacity="0"/><stop offset=".51" stop-color="#b7dcff" stop-opacity=".54"/><stop offset=".94" stop-color="#deffff" stop-opacity=".04"/>
+</linearGradient>
+<radialGradient id="monogramBloom"><stop stop-color="#f9d7ff"/><stop offset=".5" stop-color="#bd93ff" stop-opacity=".76"/><stop offset="1" stop-color="#622dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="monogramLight"><stop stop-color="#fbffff"/><stop offset=".37" stop-color="#abf8ff" stop-opacity=".9"/><stop offset="1" stop-color="#8ad7ff" stop-opacity="0"/></radialGradient>
+<filter id="monogramBlur" x="-60%" y="-300%" width="220%" height="700%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="monogramSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g filter="url(#monogramBlur)" fill="#483e9b"><ellipse cx="248" cy="447" rx="196" ry="6" opacity=".19"/><ellipse cx="118" cy="443" rx="52" ry="5" opacity=".42"/><ellipse cx="358" cy="443" rx="61" ry="5" opacity=".38"/></g>
+<g transform="translate(-2 -1)">
+<g fill="url(#monogramDepth)" stroke="#7c8aed" stroke-width="1">
+<use xlink:href="#monogramK" transform="translate(-16 12)"/>
+</g>
+<g fill="url(#monogramDepth)">
+<use xlink:href="#monogramK" transform="translate(-14 10.5)"/><use xlink:href="#monogramK" transform="translate(-12 9)"/><use xlink:href="#monogramK" transform="translate(-10 7.5)"/><use xlink:href="#monogramK" transform="translate(-8 6)"/><use xlink:href="#monogramK" transform="translate(-6 4.5)"/><use xlink:href="#monogramK" transform="translate(-4 3)"/><use xlink:href="#monogramK" transform="translate(-2 1.5)"/>
+</g>
+<path fill="url(#monogramDepth)" d="M69 77 91 54V427L78 443Q69 440 69 430Z"/>
+<path fill="none" d="M72 83V425Q72 441 86 441H143Q150 441 155 436M307 437Q310 441 317 441H400Q408 441 414 436" stroke="url(#monogramEdge)" stroke-width="1.3"/>
+<use xlink:href="#monogramK" fill="url(#monogramGlass)"/>
+<g clip-path="url(#monogramClip)">
+<path fill="url(#monogramCut)" d="M167 235 331 30H454L197 295Q163 322 141 386Q169 299 167 235Z"/>
+<path fill="url(#monogramStem)" d="M85 46H172V433H85Z"/>
+<ellipse cx="104" cy="57" rx="122" ry="155" fill="url(#monogramLight)"/>
+<ellipse cx="373" cy="53" rx="120" ry="126" fill="url(#monogramLight)" opacity=".86"/>
+<ellipse cx="326" cy="349" rx="161" ry="145" fill="url(#monogramBloom)" opacity=".74"/>
+<path d="M83 410Q190 252 310 213L440 434H380Q286 195 83 450Z" fill="url(#monogramRefract)" opacity=".55"/>
+<path d="M69 77Q208 298 395 48Q278 265 168 328V429H72Z" fill="url(#monogramRefract)" opacity=".72"/>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="22" stroke-linejoin="round" filter="url(#monogramSoft)" fill="none" opacity=".8"/>
+<use xlink:href="#monogramK" stroke="url(#monogramDepth)" stroke-width="12" stroke-linejoin="round" fill="none" opacity=".54"/>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<path d="M87 422Q91 410 103 415T164 412Q166 427 154 427H102Q90 427 87 422ZM312 416Q338 425 418 421Q415 429 406 429H333Q319 429 312 416Z" fill="#dcf1ff" opacity=".34"/><g stroke="white" stroke-linecap="round" fill="none">
+<path d="M88 148V67Q88 54 101 54H155M177 211 313 61Q319 54 329 54H409M278 222 391 372M167 356V414Q167 427 155 427H108" stroke-width="2.6" opacity=".82"/>
+<path d="M94 237V73Q94 60 107 60H154M176 221 317 66Q322 60 336 60H402M280 233 418 418M161 334V412Q161 421 150 421H106" stroke-width="1.1" opacity=".65"/>
+</g>
+</g>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="1.7" fill="none"/>
+</g></svg></div>
+<div class="story">
+<h2>关于我</h2>
+<p class="lead">我是凯，<br>一名交互动效设计师。</p>
+<p>我喜欢从教室里的小问题开始设计。两门课撞了时间，怎样一眼看清？隔着半个地球的同学，现在是白天还是夜晚？</p>
+<p>我把这些问题做成可以动手试的界面，让一次拖动、一次轻点，就能解释一件事。</p>
+</div></div>
+</section>
+<section id="contact">
+<div class="reveal"><h2>一起聊聊。</h2><p>欢迎交流教育产品、交互设计与动画。</p>
+<a class="button" href="mailto:kai@example.com"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="22" height="18" rx="4"/><path d="M2 4L12 12L22 4"/></svg>kai@example.com</a>
+<small>示例邮箱</small></div>
+</section>
+</main>
+<footer><div class="bound"><span>© 2026 凯</span><a href="#works">作品</a><a href="#about">关于我</a><a href="#top">返回顶部</a></div></footer>
+<dialog aria-labelledby="projectName" id="case">
+<button class="close" aria-label="关闭作品详情" autofocus><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3L15 15M3 15L15 3"/></svg></button>
+<div class="detail-content">
+<h2 id="projectName"></h2>
+<div class="demo">
+<p>开学前八天，每天只专注一件事。拖动时间轴，看看离开学还有哪些准备工作。</p>
+<div class="preview daydemo">
+<div class="counter"><strong id="day">08</strong> 天</div>
+<output id="task" for="days"></output>
+</div>
+<label for="days">距离开学</label><input type="range" min="0" max="8" value="0" id="days"><div class="legend"><span>提前 8 天</span><span>开学日</span></div>
+</div>
+<div class="demo" hidden>
+<p>选修课和必修课撞在了同一节。换一个班次，看看周二的课表怎样空出时间。</p>
+<div class="preview classdemo">
+<div class="rows"><span>09:00</span><span>10:00</span><span>11:00</span></div>
+<div class="lesson base">设计基础<small>09:00 – 10:00</small></div><div class="lesson elective">影像创作<small>09:00 – 10:00</small></div>
+</div>
+<div class="switch" role="group" aria-label="影像创作班次"><button aria-pressed="true">周二 9 点班</button><button aria-pressed="false">周二 10 点班</button></div>
+<p class="status" aria-live="polite">两门课时间冲突，请尝试另一班次。</p>
+</div>
+<div class="demo" hidden>
+<p>当北京的同学刚刚走进教室，伦敦和纽约的同学在做什么？拖动滑块，看看三座城市的当地时间。</p>
+<div class="preview zones"><div>北京<b></b><small></small></div><div>伦敦<b></b><small></small></div><div>纽约<b></b><small></small></div></div>
+<label for="hour">北京时间 · 1 月 15 日</label><input type="range" min="0" max="23" value="8" id="hour"><div class="legend"><span>00:00</span><span>23:00</span></div>
+</div>
+</div>
+</dialog>
+<script>const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const dialog=one('#case'), cards=all('.project'), demos=all('.demo');
+all('.details').forEach((button,i)=>{
+  button.addEventListener('click',()=>{
+    one('#projectName').textContent=cards[i].querySelector('h3').textContent;
+    demos.forEach((panel,k)=>panel.hidden=k!==i);
+    dialog.showModal();dialog.scrollTop=0;
+  });
+});
+one('.close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{
+ if(e.target!==dialog)return;
+ const r=dialog.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+});
+const tasks=['确认报到时间','查看校区地图','准备报到材料','激活校园账号','查看选课指南','核对第一周课表','整理上课用品','设好明天的闹钟','新学期，出发！'];
+const days=one('#days');
+function changeDay(){
+ const n=Number(days.value);
+ one('#day').textContent=String(8-n).padStart(2,'0');
+ one('#task').textContent=tasks[n];
+ days.setAttribute('aria-valuetext',n===8?'开学日':'还有'+(8-n)+'天');
+}
+days.oninput=changeDay;changeDay();
+const shifts=all('.switch button');
+shifts.forEach((button,i)=>button.onclick=()=>{
+ shifts.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ one('.classdemo').classList.toggle('fixed',i===1);
+ one('.elective small').textContent=i?'10:00 – 11:00':'09:00 – 10:00';
+ one('.status').textContent=i?'已错开两门课，周二没有时间冲突。':'两门课时间冲突，请尝试另一班次。';
+});
+const hour=one('#hour');
+function updateCities(){
+ const t=Number(hour.value);
+ all('.zones div').forEach((city,i)=>{
+  const local=t-[0,8,13][i],h=(local+24)%24;
+  city.querySelector('b').textContent=String(h).padStart(2,'0')+':00';
+  city.querySelector('small').textContent=local<0?'1 月 14 日':'1 月 15 日';
+  city.classList.toggle('sun',h>=7&&h<18);
+ });
+ hour.setAttribute('aria-valuetext','北京时间'+t+'点');
+}
+hour.oninput=updateCities;updateCities();
+// A single reversible timeline driven by native scroll. Sticky positioning
+// keeps the page navigable with touch, keyboard, anchors and a mouse alike.
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const root=document.documentElement;
+ const stage=one('.stage'),seq=one('.sequence'),phone=one('.countdown');
+ const intro=all('.words > *'),sky=one('.sphere'),sign=one('.sign'),heading=one('#workTitle');
+ const device=one('.device'),clock=one('.clockface b'),task=one('.task span');
+ const glint=one('.phone-glint'),aura=one('.aurora'),meter=one('.timeline i');
+ const first=one('.first'),second=one('.second'),copy=one('.countdown .copy');
+ const panels=['.schedule','.earth'].map(s=>({el:one(s),text:all(s+' .copy > *'),art:one(s+' .visual')}));
+ const logo=one('.monogram'),bio=one('.bio'),story=one('.story'),lines=all('.story > *');
+ const contact=one('#contact'),contactLines=all('#contact .reveal > *');
+ const touched=new Set();
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+ const set=(el,key,value)=>{
+   if(el.style[key]!==value)el.style[key]=value;
+   touched.add(el);
+ };
+ const tr=(el,value)=>set(el,'transform',value);
+ const opacity=(el,v)=>set(el,'opacity',String(Math.round(clamp(v)*1000)/1000));
+ function fade(el,amount,shift=0,scale=1){
+   opacity(el,amount);
+   tr(el,'translate3d(0,'+shift.toFixed(2)+'px,0) scale('+scale.toFixed(4)+')');
+ }
+ let H,small,start,range,top,frame=0,needsLayout=true,active=false,previousDay=-1,endY;
+ // Cache geometric reads outside the animation loop.
+ const bounds=new Map();
+ function measure(){
+   H=innerHeight;small=innerWidth<=730;
+   const header=one('header').offsetHeight;
+   const hh=phone.offsetHeight;
+   const pin=Math.max(header+8,Math.floor((H-hh+header)/2));
+   top=seq.getBoundingClientRect().top+scrollY;
+   start=top-pin;
+   range=seq.offsetHeight-hh;
+   endY=root.scrollHeight-H;
+   for(const el of [stage,seq,...panels.map(p=>p.el),bio,story,contact]){
+     const r=el.getBoundingClientRect();
+     bounds.set(el,{top:r.top+scrollY,height:r.height});
+   }
+   phone.style.setProperty('--pin',pin+'px');
+   phone.style.setProperty('--visual-width',Math.floor(hh*(innerWidth<=960?.69:.795))+'px');
+   needsLayout=false;
+ }
+ function draw(){
+   frame=0;
+   if(!active)return;
+   if(needsLayout)measure();
+   const y=Math.max(0,scrollY);
+   const pos=el=>bounds.get(el).top-y;
+   const height=el=>bounds.get(el).height;
+   const progress=el=>clamp((H-pos(el))/(H+height(el)));
+   const hero=clamp(-pos(stage)/height(stage));
+   for(let i=0;i<intro.length;i++){
+     const t=smooth(.015+i*.053,.29+i*.069,hero);
+     fade(intro[i],1-t,-t*(16+7*i),1+t*.045);
+   }
+   const arc=smooth(0,.86,hero);
+   fade(sky,1-smooth(.42,.93,hero),-H*.095*arc,1+.34*arc);
+   fade(sign,1-smooth(0,.28,hero),-18*arc);
+   const reveal=smooth(0,.33,(H-(top-y-86))/H);
+   const away=smooth(-.05,.2,(y-top+72)/H);
+   fade(heading,reveal*(1-away),32*(1-reveal)-away*12);
+   const entry=smooth(0,1,(y-top+H)/(H+top-start));
+   const t=range>1?clamp((y-start)/range):smooth(.19,.79,progress(seq));
+   const ease=.33*t+.67*smooth(0,1,t);
+   const leave=smooth(0,.75,(y-start-range)/H);
+   const out=smooth(.275,.435,t),incoming=smooth(.401,.565,t);
+   fade(first,1-out,-out*23,1-.025*out);
+   fade(second,incoming,23*(1-incoming),.975+.025*incoming);
+   const arrive=smooth(.04,.72,(H-pos(seq))/H);
+   fade(copy,arrive*(1-leave),32*(1-arrive)-26*leave);
+   const scale=(small?.83:.79)+.1*entry+(small?.32:.37)*ease+.025*leave;
+   const tx=(small?6:4)+(small?2:-1)*ease;
+   const ty=8*(1-entry)+(small?1:2)*ease-6*leave;
+   const rz=19-4*entry-23*ease-2*leave;
+   const ry=-29+10*entry+26*ease;
+   tr(device,'perspective(1250px) translate3d('+tx+'%,'+ty+'%,0) rotateY('+ry+'deg) rotateX('+(5-7*ease)+'deg) rotateZ('+rz+'deg) scale('+scale+')');
+   tr(aura,'translate3d('+(-9*ease)+'%,'+(12-17*ease)+'%,0) scale('+(1+.15*ease)+')');
+   opacity(aura,.23+ease*.75);
+   tr(glint,'translateX('+(-63+126*t)+'%)');
+   tr(meter,'scaleX('+(.08+.92*t)+')');
+   const daysPassed=7*smooth(.04,.954,t);
+   const step=Math.round(daysPassed);
+   if(step!==previousDay){
+     previousDay=step;
+     clock.textContent='0'+(8-step);
+     task.textContent='今天 · '+tasks[step];
+   }
+   const shift=daysPassed-step;
+   const dip=smooth(.26,.5,Math.abs(shift));
+   fade(clock,1-dip*.48,-shift*dip*24);
+   fade(task,1-dip*.64,-shift*dip*13);
+   panels.forEach(({el,text,art},i)=>{
+     const p=progress(el);
+     text.forEach((line,k)=>{
+       const a=smooth(.01+.03*k,.205+.026*k,p),b=smooth(.57+.025*k,.76+.035*k,p);
+       fade(line,a*(1-b),34*(1-a)-17*b);
+     });
+     const rise=smooth(.08,.52,p),drift=smooth(.52,.96,p);
+     const zoom=i?.76+.24*rise+.09*drift:.84+.16*rise+.06*drift;
+     const turn=i?-26*(1-rise)+14*drift:11*(1-rise)-5*drift;
+     tr(art,'perspective(950px) translate3d(0,'+(65*(1-rise)-30*drift)+'px,0) rotateX('+(i?0:14*(1-rise))+'deg) rotateZ('+turn+'deg) scale('+zoom+')');
+     opacity(art,smooth(.08,.33,p)*(1-smooth(.82,1,p)));
+   });
+   const lp=progress(bio),inK=smooth(.02,small?.36:.48,lp),outK=smooth(small?.38:.6,.91,lp);
+   tr(logo,'perspective(950px) translate3d(0,'+(55*(1-inK)-32*outK)+'px,0) rotateY('+(-42*(1-inK)+20*outK)+'deg) rotateZ('+(-8*(1-inK)+4*outK)+'deg) scale('+(.81+.19*inK+.04*outK)+')');
+   opacity(logo,inK*(1-outK));
+   const read=progress(story);
+   lines.forEach((line,i)=>{
+     const a=smooth(.012+.041*i,.24+.044*i,read),b=smooth(.65+.04*i,.87+.04*i,read);
+     fade(line,a*(1-b),30*(1-a)-19*b);
+   });
+   const final=clamp((H-pos(contact))/Math.max(1,Math.min(H,H-bounds.get(contact).top+endY)));
+   contactLines.forEach((line,i)=>{
+      const a=smooth(.03+.064*i,.59+.065*i,final);
+      fade(line,a,34*(1-a),i===0?.92+.08*a:1);
+   });
+   contact.style.setProperty('--light',String(.53+.55*smooth(0,1,final)));
+ }
+ function schedule(){if(active&&!frame)frame=requestAnimationFrame(draw)}
+ function resize(){needsLayout=true;schedule()}
+ function enable(){
+   active=!reduced.matches;
+   root.classList.toggle('motion',active);
+   if(active){needsLayout=true;draw()}
+   else{
+     touched.forEach(el=>{el.style.removeProperty('transform');el.style.removeProperty('opacity')});
+     phone.style.removeProperty('--pin');contact.style.removeProperty('--light');
+     previousDay=-1;clock.textContent='08';task.textContent='今天 · '+tasks[0];
+   }
+ }
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',resize,{passive:true});
+ addEventListener('pageshow',resize);
+ if('ResizeObserver' in window){
+   const observer=new ResizeObserver(resize);
+   [document.body,phone,stage,story].forEach(el=>observer.observe(el));
+ }
+ reduced.addEventListener('change',enable);
+ enable();
+})();</script>
+</body></html>

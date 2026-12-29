@@ -1,0 +1,51 @@
+/* Scroll scenes. The default layout also works without JavaScript. */
+.sequence{grid-column:1/-1;min-width:0}
+.lines{display:grid;align-items:center}
+.lines>div{grid-area:1/1}
+.second,.timeline,.phone-glint,.aurora{display:none}
+.sequence .countdown{margin-bottom:0}
+@media(max-width:730px){.sequence{margin-bottom:18px}}
+@media (prefers-reduced-motion:no-preference) {
+  .motion .stage .words,.motion .sphere{animation-fill-mode:backwards}
+  .motion .sequence::after{content:"";display:block;height:clamp(720px,124svh,1340px)}
+  .motion .countdown{position:sticky;top:var(--pin,80px);height:clamp(455px,min(76svh,55vw),690px);min-height:0;transform:translateZ(0)}
+  .motion .countdown .visual{transform:none;transition:none;margin-inline:auto;max-width:var(--visual-width,100%)}
+  .motion .device{transform-origin:50% 31%;backface-visibility:hidden}
+  .motion .device,.motion .phone-glint,.motion .aurora,.motion .clockface b{will-change:transform}
+  .motion .countdown .second{display:block;opacity:0}
+  .motion .countdown .lines{min-width:0}
+  .motion .countdown .task{white-space:nowrap}
+  .motion .countdown .clockface{overflow:hidden}
+  .motion .countdown .clockface b{font-variant-numeric:tabular-nums;display:block}
+  .motion .phone-glint{display:block;position:absolute;inset:-16% -75%;background:linear-gradient(108deg,transparent 34%,#d5eaff0c 41%,#eeeaff35 48%,#fff1 52%,transparent 63%);pointer-events:none}
+  .motion .aurora{display:block;position:absolute;inset:-35%;background:radial-gradient(ellipse 39% 52% at 73% 56%,#a8cfffaa 0%,#5764fd88 25%,#4b29ca55 52%,transparent 85%);pointer-events:none}
+  .motion .timeline{display:block;position:absolute;left:7.85%;bottom:9%;height:3px;background:#d7e1ff38;width:clamp(94px,12%,158px);border-radius:4px;overflow:hidden}
+  .motion .timeline i{display:block;inset:0;position:absolute;background:linear-gradient(90deg,#91afff,#fff);transform-origin:left;border-radius:4px}
+  .motion .schedule .visual,.motion .earth .visual,.motion .monogram{transition:none;transform-origin:50% 55%}
+  .motion .project:focus-within .copy,.motion .project:focus-within .button,.motion .actions:focus-within{opacity:1!important}
+  .motion #contact{overflow:hidden;position:relative;isolation:isolate;background:#000}
+  .motion #contact:before{content:"";position:absolute;inset:0 -15%;background:radial-gradient(ellipse 67% 63% at 50% 118%,#7ec3ff 0%,#1f4697 40%,#091433 60%,#0000 85%);transform:scale(var(--light,1));transform-origin:50% 100%;pointer-events:none;z-index:-1}
+  @media (max-width:960px) and (min-width:731px){
+    .motion .countdown{height:clamp(432px,53vw,520px)}
+    .motion .countdown .device{top:13%;left:10%;width:70%}
+    .motion .countdown .copy{padding-left:10%}
+    .motion .countdown .copy p{font-size:15px}
+    .motion .timeline{left:5%}
+  }
+  @media (max-width:730px) {
+    .motion .sequence::after{height:clamp(520px,102svh,890px)}
+    .motion .countdown{height:auto}
+    .motion .countdown .visual{aspect-ratio:auto;height:clamp(292px,min(107vw,51svh),480px);max-width: min(100%,55svh,488px)}
+    .motion .countdown .device{top:14%;width:62%;left:16%}
+    .motion .countdown .copy{padding-top:31px;width:100%}
+    .motion .countdown .button{margin-top:18px}
+    .motion .countdown .lines p{font-size:clamp(14px,3.9vw,16px)}
+    .motion .timeline{left:calc(50% - 45px);width:90px;bottom:auto;top:0;height:2px}
+    .motion .aurora{background:radial-gradient(ellipse 42% 43% at 53% 75%,#afceffbb,#5b60fc88 38%,#4b29ca38 68%,transparent 85%)}
+  }
+  @media (max-height:585px) {
+    .motion .sequence::after{display:none}
+    .motion .countdown{position:relative;top:auto}
+    .motion .timeline{display:none}
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+<defs>
+<path id="monogramK" d="M85 64Q85 51 98 51H159Q172 51 172 64V212L307 62Q317 51 330 51H411Q426 51 416 64L273 220 423 418Q433 432 415 432H330Q317 432 308 420L210 282 172 322V419Q172 432 159 432H98Q85 432 85 419Z"/>
+<clipPath id="monogramClip"><use xlink:href="#monogramK"/></clipPath>
+<linearGradient id="monogramGlass" x1="0" x2=".92" y1="0" y2="1">
+<stop stop-color="#eaffff"/><stop offset=".09" stop-color="#98dbff"/><stop offset=".24" stop-color="#459cff"/><stop offset=".43" stop-color="#3045f4"/><stop offset=".55" stop-color="#2730e1"/><stop offset=".72" stop-color="#7475ff"/><stop offset=".9" stop-color="#6937ed"/><stop offset="1" stop-color="#d8c8ff"/>
+</linearGradient>
+<linearGradient id="monogramDepth" x1=".1" y1="0" x2=".65" y2="1">
+<stop stop-color="#b9edff"/><stop offset=".09" stop-color="#3e95fd"/><stop offset=".16" stop-color="#175dee"/><stop offset=".28" stop-color="#94ebff"/><stop offset=".36" stop-color="#3c55e3"/><stop offset=".51" stop-color="#1523bd"/><stop offset=".6" stop-color="#7a62ff"/><stop offset=".74" stop-color="#c1cfff"/><stop offset=".83" stop-color="#3037c9"/><stop offset=".96" stop-color="#4822c5"/><stop offset="1" stop-color="#9476fc"/>
+</linearGradient>
+<linearGradient id="monogramEdge" x1="0" x2=".45" y2="1">
+<stop stop-color="#93cbfb"/><stop offset=".06" stop-color="#fff"/><stop offset=".18" stop-color="#a1eeff"/><stop offset=".31" stop-color="#3565fd"/><stop offset=".4" stop-color="#abe3ff"/><stop offset=".53" stop-color="white"/><stop offset=".61" stop-color="#5262fe"/><stop offset=".78" stop-color="#bbbcff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#582ef1"/>
+</linearGradient>
+<linearGradient id="monogramStem">
+<stop stop-color="#fff" stop-opacity=".9"/><stop offset=".04" stop-color="#b1f4ff" stop-opacity=".76"/><stop offset=".1" stop-color="#3247fc" stop-opacity=".1"/><stop offset=".32" stop-color="#142be0" stop-opacity=".02"/><stop offset=".79" stop-color="white" stop-opacity=".22"/><stop offset=".93" stop-color="white" stop-opacity=".48"/><stop offset="1" stop-color="#7bd3ff" stop-opacity=".15"/>
+</linearGradient>
+<linearGradient id="monogramCut" x1=".17" x2=".81" y1=".15" y2=".78">
+<stop stop-color="#76e5ff"/><stop offset=".39" stop-color="#3249f6"/><stop offset=".68" stop-color="#1927b1"/><stop offset=".86" stop-color="#7755ff"/><stop offset="1" stop-color="#e3c5ff"/>
+</linearGradient>
+<linearGradient id="monogramRefract" x1=".1" x2=".93" y1=".8" y2=".28">
+<stop stop-color="#fff" stop-opacity="0"/><stop offset=".51" stop-color="#b7dcff" stop-opacity=".54"/><stop offset=".94" stop-color="#deffff" stop-opacity=".04"/>
+</linearGradient>
+<radialGradient id="monogramBloom"><stop stop-color="#f9d7ff"/><stop offset=".5" stop-color="#bd93ff" stop-opacity=".76"/><stop offset="1" stop-color="#622dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="monogramLight"><stop stop-color="#fbffff"/><stop offset=".37" stop-color="#abf8ff" stop-opacity=".9"/><stop offset="1" stop-color="#8ad7ff" stop-opacity="0"/></radialGradient>
+<filter id="monogramBlur" x="-60%" y="-300%" width="220%" height="700%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="monogramSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g filter="url(#monogramBlur)" fill="#483e9b"><ellipse cx="248" cy="447" rx="196" ry="6" opacity=".19"/><ellipse cx="118" cy="443" rx="52" ry="5" opacity=".42"/><ellipse cx="358" cy="443" rx="61" ry="5" opacity=".38"/></g>
+<g transform="translate(-2 -1)">
+<g fill="url(#monogramDepth)" stroke="#7c8aed" stroke-width="1">
+<use xlink:href="#monogramK" transform="translate(-16 12)"/>
+</g>
+<g fill="url(#monogramDepth)">
+<use xlink:href="#monogramK" transform="translate(-14 10.5)"/><use xlink:href="#monogramK" transform="translate(-12 9)"/><use xlink:href="#monogramK" transform="translate(-10 7.5)"/><use xlink:href="#monogramK" transform="translate(-8 6)"/><use xlink:href="#monogramK" transform="translate(-6 4.5)"/><use xlink:href="#monogramK" transform="translate(-4 3)"/><use xlink:href="#monogramK" transform="translate(-2 1.5)"/>
+</g>
+<path fill="url(#monogramDepth)" d="M69 77 91 54V427L78 443Q69 440 69 430Z"/>
+<path fill="none" d="M72 83V425Q72 441 86 441H143Q150 441 155 436M307 437Q310 441 317 441H400Q408 441 414 436" stroke="url(#monogramEdge)" stroke-width="1.3"/>
+<use xlink:href="#monogramK" fill="url(#monogramGlass)"/>
+<g clip-path="url(#monogramClip)">
+<path fill="url(#monogramCut)" d="M167 235 331 30H454L197 295Q163 322 141 386Q169 299 167 235Z"/>
+<path fill="url(#monogramStem)" d="M85 46H172V433H85Z"/>
+<ellipse cx="104" cy="57" rx="122" ry="155" fill="url(#monogramLight)"/>
+<ellipse cx="373" cy="53" rx="120" ry="126" fill="url(#monogramLight)" opacity=".86"/>
+<ellipse cx="326" cy="349" rx="161" ry="145" fill="url(#monogramBloom)" opacity=".74"/>
+<path d="M83 410Q190 252 310 213L440 434H380Q286 195 83 450Z" fill="url(#monogramRefract)" opacity=".55"/>
+<path d="M69 77Q208 298 395 48Q278 265 168 328V429H72Z" fill="url(#monogramRefract)" opacity=".72"/>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="22" stroke-linejoin="round" filter="url(#monogramSoft)" fill="none" opacity=".8"/>
+<use xlink:href="#monogramK" stroke="url(#monogramDepth)" stroke-width="12" stroke-linejoin="round" fill="none" opacity=".54"/>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<path d="M87 422Q91 410 103 415T164 412Q166 427 154 427H102Q90 427 87 422ZM312 416Q338 425 418 421Q415 429 406 429H333Q319 429 312 416Z" fill="#dcf1ff" opacity=".34"/><g stroke="white" stroke-linecap="round" fill="none">
+<path d="M88 148V67Q88 54 101 54H155M177 211 313 61Q319 54 329 54H409M278 222 391 372M167 356V414Q167 427 155 427H108" stroke-width="2.6" opacity=".82"/>
+<path d="M94 237V73Q94 60 107 60H154M176 221 317 66Q322 60 336 60H402M280 233 418 418M161 334V412Q161 421 150 421H106" stroke-width="1.1" opacity=".65"/>
+</g>
+</g>
+<use xlink:href="#monogramK" stroke="url(#monogramEdge)" stroke-width="1.7" fill="none"/>
+</g></svg>
